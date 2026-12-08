@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oscilloscope and Sound</title>
+<meta name="claude:search" content="An interactive oscilloscope for exploring sound waves. Feed it from a signal generator or a microphone, change the time base and volts per division, freeze and store traces, and read off frequency, time period, amplitude and wavelength. Values can be hidden for self-testing and a mystery-signal challenge checks answers. Styled like a bench oscilloscope with green phosphor, amber, blue, projector and high-contrast screens.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning tool: precise, calm, instrument-like
+   IDEA a bench oscilloscope: charcoal bezel around a glowing screen, front-panel controls beneath it
+   PICTURE the live scope screen, large, 10 x 8 graticule with phosphor trace
+   COLOUR white ground, instrument blue #1749c9 for controls, charcoal bezel, signal orange for STOP
+   TYPE Barlow Semi Condensed for labels and readings + Barlow for text
+   LAYOUT laptop: screen + front panel left, source / measurements / tests right; phone: title, screen, controls, panels */
+:root{color-scheme:light dark}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+html,body{margin:0;background:light-dark(#ffffff,#0e1114)}
+@media (prefers-reduced-motion:reduce){#oscx *,#oscx *::before,#oscx *::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="oscx">
+<style>
+#oscx{--bg:light-dark(#ffffff,#0e1114);--ink:light-dark(#11161b,#e8ecef);--mut:light-dark(#4b5661,#a6b1bb);--pan:light-dark(#f2f4f6,#161b20);--line:light-dark(#d2d8dd,#2b333b);--acc:light-dark(#1749c9,#8eaaff);--accink:light-dark(#ffffff,#0b1430);--accsoft:light-dark(#e5ebfb,#1c2748);--warn:light-dark(#c2410c,#ff9b66);--ok:light-dark(#157a3c,#62d98f);--bad:light-dark(#b42318,#ff8a80);box-sizing:border-box;width:100%;min-height:600px;background:var(--bg);color:var(--ink);font:16px/1.5 "Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:18px 20px 24px}
+#oscx *,#oscx *::before,#oscx *::after{box-sizing:border-box;min-width:0}
+#oscx:fullscreen{overflow:auto}
+#oscx .ox-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
+#oscx h1{margin:0;font:700 38px/1.05 "Barlow Semi Condensed","Barlow",system-ui,sans-serif;letter-spacing:-.02em}
+#oscx .ox-sub{margin:6px 0 0;color:var(--mut);max-width:62ch}
+#oscx .ox-main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}
+#oscx .ox-test{margin:14px 0 0}
+@media (min-width:981px){#oscx .ox-test .ox-q{grid-template-columns:180px 150px 26px}#oscx .ox-test .ox-row,#oscx .ox-test .ox-work{max-width:620px}}
+@media (max-width:980px){#oscx .ox-main{display:flex;flex-direction:column;gap:14px}#oscx .ox-left,#oscx .ox-right{display:contents}#oscx .ox-main .ox-pan,#oscx .ox-fp,#oscx .ox-test{margin:0}#oscx .ox-bez{order:1;width:100%}#oscx .ox-fp{order:2}#oscx .ox-src{order:3}#oscx .ox-meas{order:4}#oscx .ox-test{order:5}#oscx .ox-disp{order:6}}
+#oscx .ox-btn{appearance:none;font:600 15px/1.1 "Barlow",system-ui,sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+#oscx .ox-btn:hover:not(:disabled){border-color:var(--acc)}
+#oscx button:focus-visible,#oscx input:focus-visible,#oscx label.ox-btn:focus-within{outline:3px solid color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:2px}
+#oscx .ox-btn[aria-pressed=true],#oscx .ox-btn.on{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+#oscx .ox-btn:disabled{opacity:.45;cursor:not-allowed}
+#oscx .ox-btn svg{width:20px;height:20px;flex:none}
+#oscx .ox-sq{width:44px;padding:0;font-size:24px;font-weight:600}
+#oscx .ox-pri{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+#oscx input[type=range]{width:100%;height:36px;background:transparent;-webkit-appearance:none;appearance:none;margin:0;cursor:pointer}
+#oscx input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}
+#oscx input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--acc);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--acc);margin-top:-8px}
+#oscx input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+#oscx input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--acc);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--acc)}
+#oscx input[type=range]:disabled{opacity:.4;cursor:not-allowed}
+#oscx .ox-in{font:16px "Barlow",system-ui,sans-serif;padding:8px 10px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+#oscx .ox-in:disabled{opacity:.45}
+#oscx .ox-pan{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:14px 16px 16px;margin-bottom:14px}
+#oscx h2{margin:0;font:700 21px/1.15 "Barlow Semi Condensed","Barlow",system-ui,sans-serif;letter-spacing:-.01em}
+#oscx .ox-ph{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+#oscx .ox-note{font-size:14px;color:var(--mut);margin:8px 0 0}
+#oscx [hidden]{display:none!important}
+</style>
+<header class="ox-top">
+<div>
+<h1>Oscilloscope</h1>
+<p class="ox-sub">See sound as a trace. Change the frequency and amplitude, then read the period and peak height from the screen.</p>
+</div>
+<button class="ox-btn" id="ox-fs" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span>Full screen</span></button>
+</header>
+
+<div class="ox-main">
+<section class="ox-left" aria-label="Oscilloscope screen and controls">
+<style>
+#oscx .ox-bez{background:linear-gradient(#2c3137,#1a1e22);border-radius:18px;padding:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 1px 3px rgba(0,0,0,.25);margin:0 auto}
+#oscx .ox-scr{position:relative;aspect-ratio:5/4;border-radius:10px;overflow:hidden;background:#000;box-shadow:inset 0 0 0 1px rgba(0,0,0,.7)}
+#oscx .ox-scr canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#oscx .ox-ov{position:absolute;font:600 15px/1.2 "Barlow Semi Condensed","Barlow",system-ui,sans-serif;color:var(--stxt,#9dffc4);padding:3px 8px;border-radius:6px;background:var(--sbg,rgba(0,0,0,.6));pointer-events:none;font-variant-numeric:tabular-nums;white-space:pre}
+#oscx .ox-tl{top:10px;left:10px}
+#oscx .ox-bl{bottom:10px;left:10px}
+#oscx .ox-tr{top:10px;right:10px}
+#oscx .ox-br{bottom:10px;right:10px;display:flex;align-items:center;gap:6px}
+#oscx .ox-br i{display:inline-block;width:18px;height:3px;border-radius:2px;background:var(--sref,#ff7ad9)}
+#oscx .ox-stop{color:#ff7a59}
+#oscx .ox-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px 18%;color:var(--stxt,#9dffc4);font-size:18px;font-weight:500;pointer-events:none}
+#oscx .ox-fp{margin-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:720px){#oscx .ox-fp{grid-template-columns:repeat(2,minmax(0,1fr))}#oscx .ox-msg{padding:20px}}
+@media (max-width:430px){#oscx .ox-fp{grid-template-columns:minmax(0,1fr)}#oscx{padding:14px 16px}#oscx h1{font-size:32px}}
+#oscx .ox-blk{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+#oscx .ox-lab{font:600 15px/1.2 "Barlow Semi Condensed","Barlow",system-ui,sans-serif;color:var(--mut);display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;min-height:22px}
+#oscx .ox-lab b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+#oscx .ox-step{display:flex;align-items:center;gap:8px}
+#oscx .ox-step output{flex:1;text-align:center;font:700 23px/1 "Barlow Semi Condensed","Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+#oscx .ox-acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#oscx .ox-acts .ox-wide{grid-column:1/-1}
+#oscx .ox-run.stopped{background:var(--warn);border-color:var(--warn);color:#fff}
+</style>
+<div class="ox-bez" id="ox-bez">
+<div class="ox-scr" id="ox-scr">
+<canvas id="ox-cv" aria-label="Oscilloscope trace" role="img"></canvas>
+<div class="ox-ov ox-tl" id="ox-otl">CH1 1 V/div</div>
+<div class="ox-ov ox-bl" id="ox-obl">1 ms/div</div>
+<div class="ox-ov ox-tr" id="ox-otr">RUN</div>
+<div class="ox-ov ox-br" id="ox-obr" hidden><i></i>Stored trace</div>
+<div class="ox-msg" id="ox-msg" hidden></div>
+</div>
+</div>
+
+<div class="ox-fp">
+<div class="ox-blk">
+<div class="ox-lab"><span>Time base</span><span>per division</span></div>
+<div class="ox-step"><button class="ox-btn ox-sq" id="ox-tbm" type="button" aria-label="Decrease time per division">−</button><output id="ox-tbv">1 ms/div</output><button class="ox-btn ox-sq" id="ox-tbp" type="button" aria-label="Increase time per division">+</button></div>
+</div>
+<div class="ox-blk">
+<div class="ox-lab"><span>Y-gain</span><span>per division</span></div>
+<div class="ox-step"><button class="ox-btn ox-sq" id="ox-vdm" type="button" aria-label="Decrease volts per division">−</button><output id="ox-vdv">1 V/div</output><button class="ox-btn ox-sq" id="ox-vdp" type="button" aria-label="Increase volts per division">+</button></div>
+</div>
+<div class="ox-blk">
+<div class="ox-lab"><span>Trigger</span><button class="ox-btn on" id="ox-trg" type="button" aria-pressed="true" style="min-height:30px;padding:4px 10px;font-size:14px">On</button></div>
+<input type="range" id="ox-tl" min="-4" max="4" step="0.1" value="0" aria-label="Trigger level">
+<div class="ox-lab" style="margin:0"><span>Level</span><b id="ox-tlv">0 V</b></div>
+</div>
+<div class="ox-blk">
+<div class="ox-lab"><label for="ox-xp">Horizontal position</label><b id="ox-xpv">0 div</b></div>
+<input type="range" id="ox-xp" min="-5" max="5" step="0.1" value="0">
+</div>
+<div class="ox-blk">
+<div class="ox-lab"><label for="ox-yp">Vertical position</label><b id="ox-ypv">0 div</b></div>
+<input type="range" id="ox-yp" min="-4" max="4" step="0.1" value="0">
+</div>
+<div class="ox-blk ox-acts">
+<button class="ox-btn ox-run ox-wide" id="ox-run" type="button">Stop (freeze trace)</button>
+<button class="ox-btn" id="ox-auto" type="button">Auto-set</button>
+<button class="ox-btn" id="ox-ref" type="button">Store trace</button>
+</div>
+</div>
+<div class="ox-pan ox-test">
+<div class="ox-ph"><h2>Test yourself</h2></div>
+<div id="ox-c0">
+<p style="margin:0 0 10px">The generator makes a mystery signal and hides its values. Read the screen and work out the answers.</p>
+<button class="ox-btn ox-pri" id="ox-new" type="button" style="width:100%">New mystery signal</button>
+</div>
+<div id="ox-c1" hidden>
+<div class="ox-q"><label for="ox-qa">Amplitude <span>(V)</span></label><input class="ox-in" id="ox-qa" type="number" step="any"><span class="ox-mk" id="ox-ma"></span></div>
+<div class="ox-q"><label for="ox-qt">Time period <span>(ms)</span></label><input class="ox-in" id="ox-qt" type="number" step="any"><span class="ox-mk" id="ox-mt"></span></div>
+<div class="ox-q"><label for="ox-qf">Frequency <span>(Hz)</span></label><input class="ox-in" id="ox-qf" type="number" step="any"><span class="ox-mk" id="ox-mf"></span></div>
+<div class="ox-row">
+<button class="ox-btn ox-pri" id="ox-chk" type="button" style="flex:1">Check</button>
+<button class="ox-btn" id="ox-rev" type="button" style="flex:1">Show working</button>
+</div>
+<div class="ox-work" id="ox-work" hidden></div>
+<div class="ox-score" id="ox-scr2"></div>
+<div class="ox-row" style="margin-top:10px">
+<button class="ox-btn" id="ox-nxt" type="button" style="flex:1">Next signal</button>
+<button class="ox-btn" id="ox-end" type="button" style="flex:1">Finish</button>
+</div>
+<p class="ox-note">Answers within 6% are marked correct. You may change the time base and Y-gain.</p>
+</div>
+</div>
+
+</section>
+
+<aside class="ox-right">
+<style>
+#oscx .ox-seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;margin-bottom:14px}
+#oscx .ox-seg button{border:0;min-height:42px;border-radius:9px;background:transparent;color:var(--ink);font:600 15px "Barlow",system-ui,sans-serif;cursor:pointer}
+#oscx .ox-seg button[aria-selected=true]{background:var(--acc);color:var(--accink)}
+#oscx .ox-seg button:disabled{opacity:.45;cursor:not-allowed}
+#oscx .ox-waves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
+#oscx .ox-waves .ox-btn{flex-direction:column;gap:2px;padding:6px 2px;font-size:14px;min-height:58px}
+#oscx .ox-waves svg{width:34px;height:18px}
+#oscx .ox-big{display:flex;align-items:baseline;gap:6px;font:700 42px/1 "Barlow Semi Condensed","Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+#oscx .ox-big small{font-size:19px;color:var(--mut);font-weight:600}
+#oscx .ox-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#oscx .ox-row .ox-in{flex:1 1 90px;width:auto}
+#oscx .ox-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#oscx .ox-chips .ox-btn{min-height:36px;padding:6px 10px;font-size:14px}
+#oscx .ox-sec{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+#oscx .ox-hear{font-size:14px;margin-top:8px;padding:6px 10px;border-radius:8px;background:var(--accsoft);color:var(--ink)}
+#oscx .ox-meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:10px 0 4px}
+#oscx .ox-meter i{display:block;height:100%;width:0;background:var(--acc);transition:width .1s}
+#oscx .ox-file{position:relative;overflow:hidden}
+#oscx .ox-file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+#oscx .ox-tips{margin:10px 0 0;padding-left:18px;font-size:15px;color:var(--mut)}
+#oscx .ox-rd{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+#oscx .ox-rd:first-child{border-top:0}
+#oscx .ox-rn{font-weight:600;line-height:1.2}
+#oscx .ox-rn span{display:block;font-size:13px;font-weight:400;color:var(--mut);margin-top:2px}
+#oscx .ox-rv{font:700 23px/1 "Barlow Semi Condensed","Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+#oscx .ox-rv small{font-size:15px;color:var(--mut);margin-left:3px;font-weight:600}
+#oscx .ox-rd.hid .ox-rv{color:var(--acc);letter-spacing:.08em}
+#oscx .ox-eye{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+#oscx .ox-eye svg{width:22px;height:22px}
+#oscx .ox-eye .c{display:none}
+#oscx .ox-eye[aria-pressed=true]{background:var(--accsoft);color:var(--acc);border-color:var(--acc)}
+#oscx .ox-eye[aria-pressed=true] .o{display:none}
+#oscx .ox-eye[aria-pressed=true] .c{display:inline}
+#oscx .ox-q{display:grid;grid-template-columns:minmax(0,1fr) 112px 26px;align-items:center;gap:8px;margin-bottom:8px}
+#oscx .ox-q label{font-weight:600;line-height:1.2}
+#oscx .ox-q label span{font-weight:400;color:var(--mut)}
+#oscx .ox-mk{font-weight:700;font-size:20px;text-align:center}
+#oscx .ox-mk.ok{color:var(--ok)}
+#oscx .ox-mk.bad{color:var(--bad)}
+#oscx .ox-work{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:15px;line-height:1.6;font-variant-numeric:tabular-nums}
+#oscx .ox-score{font-weight:600;margin-top:8px}
+#oscx .ox-sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#oscx .ox-sw button{appearance:none;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:5px 4px 6px;cursor:pointer;font:500 13px/1.15 "Barlow",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:4px}
+#oscx .ox-sw button[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+#oscx .ox-sw svg{width:100%;height:30px;border-radius:6px;display:block}
+#oscx .ox-tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+#oscx .ox-tri .ox-btn{min-height:40px;padding:6px}
+#oscx .ox-sl{font-weight:600;margin-top:12px}
+</style>
+
+<div class="ox-pan ox-src">
+<div class="ox-seg" role="tablist" aria-label="Signal source">
+<button type="button" role="tab" id="ox-sg" aria-selected="true">Signal generator</button>
+<button type="button" role="tab" id="ox-sm" aria-selected="false">Microphone</button>
+</div>
+
+<div id="ox-gen">
+<div class="ox-waves" id="ox-waves">
+<button class="ox-btn" type="button" data-w="sine" aria-pressed="true"><svg viewBox="0 0 40 20"><path d="M2 10 C7 -2,13 -2,20 10 S33 22,38 10" fill="none" stroke="currentColor" stroke-width="2.4"></path></svg>Sine</button>
+<button class="ox-btn" type="button" data-w="square" aria-pressed="false"><svg viewBox="0 0 40 20"><path d="M2 16 V4 H12 V16 H22 V4 H32 V16 H38" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"></path></svg>Square</button>
+<button class="ox-btn" type="button" data-w="triangle" aria-pressed="false"><svg viewBox="0 0 40 20"><path d="M2 16 L11 4 L20 16 L29 4 L38 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"></path></svg>Triangle</button>
+<button class="ox-btn" type="button" data-w="sawtooth" aria-pressed="false"><svg viewBox="0 0 40 20"><path d="M2 16 L14 4 V16 L26 4 V16 L38 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"></path></svg>Sawtooth</button>
+</div>
+
+<div class="ox-lab" style="margin-bottom:2px"><label for="ox-fs1">Frequency</label></div>
+<div class="ox-big"><span id="ox-fbig">440</span><small id="ox-fu">Hz</small></div>
+<input type="range" id="ox-fs1" min="0" max="1000" step="1" value="615" aria-label="Frequency slider">
+<div class="ox-row">
+<input class="ox-in" id="ox-fin" type="number" min="1" max="20000" step="any" value="440" aria-label="Type a frequency in hertz">
+<button class="ox-btn" id="ox-fd" type="button" title="Halve the frequency (down an octave)">f ÷ 2</button>
+<button class="ox-btn" id="ox-fm" type="button" title="Double the frequency (up an octave)">f × 2</button>
+</div>
+<div class="ox-chips" id="ox-pre"></div>
+<div class="ox-hear" id="ox-hear"></div>
+
+<div class="ox-sec">
+<div class="ox-lab" style="margin-bottom:2px"><label for="ox-as">Amplitude</label></div>
+<div class="ox-big"><span id="ox-abig">3</span><small id="ox-au">V</small></div>
+<input type="range" id="ox-as" min="0.1" max="8" step="0.1" value="3" aria-label="Amplitude slider">
+<div class="ox-row"><input class="ox-in" id="ox-ain" type="number" min="0.1" max="8" step="0.1" value="3" aria-label="Type an amplitude in volts"></div>
+</div>
+
+<div class="ox-sec">
+<button class="ox-btn" id="ox-snd" type="button" aria-pressed="false" style="width:100%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"></path><path d="M16.5 8.5a5 5 0 0 1 0 7"></path></svg><span>Play through loudspeaker</span></button>
+<p class="ox-note">Larger amplitude sounds louder; higher frequency sounds higher in pitch. Output volume is kept low on purpose.</p>
+</div>
+</div>
+
+<div id="ox-mic" hidden>
+<div class="ox-row">
+<button class="ox-btn ox-pri" id="ox-mgo" type="button" style="flex:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg><span>Start microphone</span></button>
+</div>
+<div class="ox-meter" aria-hidden="true"><i id="ox-lvl"></i></div>
+<p class="ox-note" id="ox-mst" style="margin-top:4px">Microphone is off.</p>
+<div class="ox-sec">
+<div class="ox-row">
+<label class="ox-btn ox-file" style="flex:1">Load a recording<input type="file" id="ox-file" accept="audio/*"></label>
+<button class="ox-btn" id="ox-fplay" type="button" hidden>Pause</button>
+</div>
+<p class="ox-note" id="ox-fst">No microphone? Load a short sound file instead and it will play on a loop.</p>
+</div>
+<ul class="ox-tips">
+<li>Whistle, hum or strike a tuning fork close to the microphone.</li>
+<li>Press Stop to freeze the trace, then measure it.</li>
+<li>Store a quiet sound, then make a louder one and compare.</li>
+</ul>
+</div>
+</div>
+
+<div class="ox-pan ox-meas">
+<div class="ox-ph"><h2>Measurements</h2><div class="ox-row"><button class="ox-btn" id="ox-hall" type="button" style="min-height:36px;padding:6px 10px;font-size:14px">Hide all</button><button class="ox-btn" id="ox-sall" type="button" style="min-height:36px;padding:6px 10px;font-size:14px">Show all</button></div></div>
+<div id="ox-reads"></div>
+<p class="ox-note">Use the eye buttons to hide values, then work them out from the screen.</p>
+</div>
+
+<div class="ox-pan ox-disp">
+<div class="ox-ph"><h2>Display</h2></div>
+<div class="ox-sw" id="ox-sw"></div>
+<div class="ox-sl">Trace</div>
+<div class="ox-tri" id="ox-th"><button class="ox-btn" type="button" data-v="0">Thin</button><button class="ox-btn" type="button" data-v="1">Normal</button><button class="ox-btn" type="button" data-v="2">Bold</button></div>
+<div class="ox-sl">Grid</div>
+<div class="ox-tri" id="ox-gr"><button class="ox-btn" type="button" data-v="0">Faint</button><button class="ox-btn" type="button" data-v="1">Normal</button><button class="ox-btn" type="button" data-v="2">Bright</button></div>
+</div>
+</aside>
+</div>
+
+<script>
+{
+const R=document.getElementById('oscx');
+const $=id=>document.getElementById(id);
+const TB=[1e-5,2e-5,5e-5,1e-4,2e-4,5e-4,1e-3,2e-3,5e-3,1e-2,2e-2,5e-2,0.1,0.2];
+const VD=[0.005,0.01,0.02,0.05,0.1,0.2,0.5,1,2,5];
+const VS=340;
+const SCH={
+ phosphor:{n:'Green',bg:'#03110a',bg2:'#0b2617',grid:'#45e08f',tr:'#7dffb0',ref:'#ff7ad9',txt:'#a6ffc9',glow:1},
+ amber:{n:'Amber',bg:'#120a02',bg2:'#2a1909',grid:'#ffae42',tr:'#ffc861',ref:'#6fd3ff',txt:'#ffd497',glow:1},
+ ice:{n:'Blue',bg:'#030a17',bg2:'#0b1c34',grid:'#5cb8ff',tr:'#93e6ff',ref:'#ffd25c',txt:'#c4ebff',glow:1},
+ paper:{n:'Projector',bg:'#ffffff',bg2:'#f3f6f9',grid:'#4f6072',tr:'#0b3fd6',ref:'#d1206b',txt:'#16202a',glow:0},
+ hc:{n:'High contrast',bg:'#000000',bg2:'#000000',grid:'#ffffff',tr:'#ffff00',ref:'#00e5ff',txt:'#ffffff',glow:0}
+};
+const RD=[['f','Frequency','f = 1 ÷ T'],['T','Time period','divisions × time base'],['A','Amplitude','peak height × Y-gain'],['L','Wavelength in air','λ = v ÷ f, with v = 340 m/s'],['c','One cycle','width on the screen'],['p','Peak height','centre line to peak']];
+const PRE=[100,256,440,1000,5000];
+const WF={sine:p=>Math.sin(2*Math.PI*p),square:p=>{const u=p-Math.floor(p);return u<0.5?1:-1},triangle:p=>{const u=p-Math.floor(p);return u<0.25?4*u:u<0.75?2-4*u:4*u-4},sawtooth:p=>{const u=p-Math.floor(p);return u<0.5?2*u:2*u-2}};
+const WG={sine:1,triangle:0.9,sawtooth:0.6,square:0.45};
+const S={src:'gen',wave:'sine',f:440,A:3,sound:false,tb:6,vd:7,xp:0,yp:0,trig:true,tl:0,run:true,scheme:'phosphor',th:1,gr:1,ref:null,hide:{f:0,T:0,A:0,L:0,c:0,p:0},ch:null,prevHide:null,score:[0,0],keep:{gen:{tb:6,vd:7},mic:{tb:6,vd:3}}};
+try{const p=JSON.parse(localStorage.getItem('oscx-prefs')||'{}');if(SCH[p.scheme])S.scheme=p.scheme;if(p.th>=0&&p.th<3)S.th=p.th;if(p.gr>=0&&p.gr<3)S.gr=p.gr;}catch(e){}
+
+const sig=(x,n=3)=>x.toLocaleString('en-GB',{maximumSignificantDigits:n});
+const fT=s=>s<1e-3?[sig(s*1e6),'µs']:s<1?[sig(s*1e3),'ms']:[sig(s),'s'];
+const fV=v=>v<1?[sig(v*1000),'mV']:[sig(v),'V'];
+const fF=f=>f>=1000?Math.round(f).toLocaleString('en-GB'):sig(f,3);
+const tbTxt=i=>fT(TB[i]).join(' ')+'/div';
+const vdTxt=i=>fV(VD[i]).join(' ')+'/div';
+const rgba=(h,a)=>{const n=parseInt(h.slice(1),16);return 'rgba('+(n>>16)+','+(n>>8&255)+','+(n&255)+','+a+')'};
+const fToS=f=>Math.round(1000*Math.log(f)/Math.log(20000));
+const sToF=v=>{const f=Math.pow(20000,v/1000);return f<10?Math.round(f*10)/10:Math.round(f)};
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+
+/* ---------- audio ---------- */
+let ac=null,an=null,buf=null,mstream=null,msrc=null,micState='off',osc=null,og=null,fbuf=null,fsrc=null,fgain=null,fname='';
+let micF=null,micAmp=0,micPk=0;
+const ensureAC=()=>{if(!ac){const C=window.AudioContext||window.webkitAudioContext;ac=new C();}if(ac.state==='suspended')ac.resume();return ac};
+const mkAn=()=>{if(!an){an=ac.createAnalyser();an.fftSize=32768;an.smoothingTimeConstant=0;buf=new Float32Array(an.fftSize);}};
+const gainFor=()=>Math.min(0.02,0.02*(S.A/8)*WG[S.wave]);
+function soundUpdate(){
+ const want=S.sound&&S.src==='gen';
+ if(want){
+  ensureAC();
+  if(!osc){osc=ac.createOscillator();og=ac.createGain();og.gain.value=0;osc.connect(og);og.connect(ac.destination);osc.start();}
+  osc.type=S.wave;
+  osc.frequency.setTargetAtTime(clamp(S.f,1,20000),ac.currentTime,0.01);
+  og.gain.setTargetAtTime(gainFor(),ac.currentTime,0.02);
+ }else if(osc){
+  const o=osc,g=og;osc=null;og=null;
+  g.gain.setTargetAtTime(0,ac.currentTime,0.02);
+  setTimeout(()=>{try{o.stop();o.disconnect();g.disconnect();}catch(e){}},200);
+ }
+}
+async function startMic(){
+ const st=$('ox-mst');
+ try{
+  ensureAC();mkAn();stopFile();
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('nomd');
+  st.textContent='Waiting for permission to use the microphone…';
+  mstream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+  msrc=ac.createMediaStreamSource(mstream);msrc.connect(an);micState='mic';buf.fill(0);
+  st.textContent='Listening. Make a steady sound near the microphone.';
+ }catch(e){
+  micState='off';
+  st.textContent=(e&&e.name==='NotAllowedError')?'The microphone is blocked here. Allow it in the browser, open the simulation on its own page, or load a recording instead.':'No microphone is available here. Open the simulation on its own page, or load a recording instead.';
+ }
+ sync();
+}
+function stopMic(){
+ if(mstream){mstream.getTracks().forEach(t=>t.stop());mstream=null;}
+ if(msrc){try{msrc.disconnect();}catch(e){}msrc=null;}
+ if(micState==='mic'){micState='off';$('ox-mst').textContent='Microphone is off.';}
+}
+function playFile(){
+ if(!fbuf)return;ensureAC();mkAn();stopMic();stopFile();
+ fsrc=ac.createBufferSource();fsrc.buffer=fbuf;fsrc.loop=true;
+ fgain=ac.createGain();fgain.gain.value=0.02;
+ fsrc.connect(an);fsrc.connect(fgain);fgain.connect(ac.destination);fsrc.start();
+ micState='file';$('ox-fst').textContent='Playing “'+fname+'” on a loop.';
+ sync();
+}
+function stopFile(){
+ if(fsrc){try{fsrc.stop();fsrc.disconnect();fgain.disconnect();}catch(e){}fsrc=null;fgain=null;}
+ if(micState==='file'){micState='off';if(fbuf)$('ox-fst').textContent='Paused: “'+fname+'”.';}
+}
+function measureMic(){
+ const d=buf,n=4096,o=d.length-n;let mx=-9,mn=9,ss=0;
+ for(let i=o;i<d.length;i++){const v=d[i];if(v>mx)mx=v;if(v<mn)mn=v;ss+=v*v;}
+ const amp=(mx-mn)/2,rms=Math.sqrt(ss/n);
+ micAmp=micAmp*0.6+amp*0.4;micPk=Math.max(Math.abs(mx),Math.abs(mn));
+ const lv=clamp((20*Math.log10(micPk+1e-9)+60)/60,0,1);
+ $('ox-lvl').style.width=(lv*100).toFixed(0)+'%';
+ if(rms<0.003){micF=null;return;}
+ const sr=ac.sampleRate,maxLag=Math.min(n>>1,Math.floor(sr/40)),ns=new Float32Array(maxLag+1);
+ let m=0;for(let i=0;i<n;i++)m+=2*d[o+i]*d[o+i];
+ for(let t=0;t<=maxLag;t++){let r=0;const e=n-t;for(let i=0;i<e;i++)r+=d[o+i]*d[o+i+t];ns[t]=m>0?2*r/m:0;m-=d[o+n-1-t]**2+d[o+t]**2;}
+ const pk=[];let t=1;while(t<maxLag&&ns[t]>0)t++;
+ while(t<maxLag){while(t<maxLag&&ns[t]<=0)t++;let bi=-1,bv=-1;while(t<maxLag&&ns[t]>0){if(ns[t]>bv){bv=ns[t];bi=t;}t++;}if(bi>0)pk.push([bi,bv]);}
+ if(!pk.length){micF=null;return;}
+ const top=Math.max(...pk.map(p=>p[1]));if(top<0.5){micF=null;return;}
+ const [ti]=pk.find(p=>p[1]>=0.9*top);
+ const a=ns[ti-1],b=ns[ti],c=ns[ti+1]||b,den=a-2*b+c,sh=den?0.5*(a-c)/den:0;
+ const f=sr/(ti+sh);
+ micF=(f>=40&&f<=5000)?(micF&&Math.abs(micF-f)/f<0.05?micF*0.5+f*0.5:f):null;
+}
+
+/* ---------- canvas ---------- */
+const cv=$('ox-cv'),cx=cv.getContext('2d');
+let dpr=1,W=0,H=0,ox=0,oy=0,gw=0,gh=0,dv=0,p0=0,trOK=true,lastMic=null,vis=true;
+const scrRO=new ResizeObserver(()=>{const r=cv.getBoundingClientRect();dpr=Math.min(2,window.devicePixelRatio||1);W=cv.width=Math.max(10,Math.round(r.width*dpr));H=cv.height=Math.max(10,Math.round(r.height*dpr));});
+scrRO.observe($('ox-scr'));
+const visIO=new IntersectionObserver(es=>{vis=es[0].isIntersecting;});visIO.observe($('ox-scr'));
+const yOf=v=>oy+gh/2-(v/VD[S.vd]+S.yp)*dv;
+function geom(){const p=Math.round(12*dpr);gw=Math.min(W-2*p,(H-2*p)*1.25);gh=gw*0.8;ox=(W-gw)/2;oy=(H-gh)/2;dv=gw/10;}
+function drawGrid(sc){
+ const c=cx,k=[0.55,1,1.7][S.gr],base=sc.glow?0.2:0.26;
+ c.lineWidth=Math.max(1,dpr);c.strokeStyle=rgba(sc.grid,Math.min(1,base*k));c.beginPath();
+ for(let i=1;i<10;i++){const x=Math.round(ox+i*dv)+0.5;c.moveTo(x,oy);c.lineTo(x,oy+gh);}
+ for(let j=1;j<8;j++){const y=Math.round(oy+j*dv)+0.5;c.moveTo(ox,y);c.lineTo(ox+gw,y);}
+ c.stroke();
+ const mx=ox+gw/2,my=oy+gh/2,tk=5*dpr;
+ c.strokeStyle=rgba(sc.grid,Math.min(1,base*1.9*k));c.beginPath();
+ for(let i=0;i<=50;i++){const x=ox+i*dv/5;c.moveTo(x,my-tk);c.lineTo(x,my+tk);}
+ for(let j=0;j<=40;j++){const y=oy+j*dv/5;c.moveTo(mx-tk,y);c.lineTo(mx+tk,y);}
+ c.moveTo(ox,my);c.lineTo(ox+gw,my);c.moveTo(mx,oy);c.lineTo(mx,oy+gh);c.stroke();
+ c.lineWidth=1.5*dpr;c.strokeStyle=rgba(sc.grid,Math.min(1,base*2.6*k));c.strokeRect(ox,oy,gw,gh);
+}
+function genPath(par){
+ const tb=TB[S.tb],cyc=par.f*10*tb,fn=WF[par.wave];
+ if(gw/cyc<3)return{band:[par.A,-par.A]};
+ const N=Math.min(30000,Math.max(800,Math.ceil(cyc*160))),pts=new Float32Array((N+1)*2);
+ for(let k=0;k<=N;k++){const xd=10*k/N,t=(xd-S.xp)*tb;pts[2*k]=ox+xd*dv;pts[2*k+1]=yOf(par.A*fn(par.p0+par.f*t));}
+ return{pts};
+}
+function micPath(){
+ const d=buf,sr=ac.sampleRate,spd=TB[S.tb]*sr,need=Math.ceil((10-S.xp)*spd)+2,lv=S.tl*VD[S.vd];
+ let t0=null;
+ if(S.trig&&need<d.length){
+  const hy=Math.max(0.002,0.12*micAmp);let armed=false,last=-1;const end=d.length-need;
+  for(let i=Math.max(1,Math.ceil(-S.xp*spd)+1);i<end;i++){const v=d[i];if(v<lv-hy)armed=true;else if(armed&&v>=lv&&d[i-1]<lv){last=i;armed=false;}}
+  if(last>0){const v0=d[last-1],v1=d[last];t0=last-1+(lv-v0)/((v1-v0)||1);}
+ }
+ trOK=t0!==null;
+ if(t0===null)t0=d.length-1-(10-S.xp)*spd;
+ const a=Math.max(0,Math.floor(t0-S.xp*spd)),b=Math.min(d.length-1,Math.ceil(t0+(10-S.xp)*spd));
+ lastMic={t0,a,b,spd};
+ if(b<=a)return null;
+ const xOf=s=>ox+((s-t0)/spd+S.xp)*dv,pps=dv/spd,arr=[];
+ if(pps>=0.5){for(let s=a;s<=b;s++)arr.push(xOf(s),yOf(d[s]));}
+ else{
+  const step=Math.max(1,dpr),spc=step/pps;
+  for(let s=a,x=xOf(a);s<b;s+=spc,x+=step){let mn=9,mx=-9;const e=Math.min(b,Math.floor(s+spc));for(let i=Math.floor(s);i<=e;i++){const v=d[i];if(v<mn)mn=v;if(v>mx)mx=v;}arr.push(x,yOf(mx),x,yOf(mn));}
+ }
+ return Float32Array.from(arr);
+}
+function stroke(pts,col,lw,glow){
+ const c=cx;c.save();c.beginPath();c.rect(ox,oy,gw,gh);c.clip();
+ c.lineJoin='round';c.lineCap='round';c.strokeStyle=col;c.lineWidth=lw;
+ if(glow){c.shadowColor=col;c.shadowBlur=9*dpr;}
+ c.beginPath();c.moveTo(pts[0],pts[1]);for(let i=2;i<pts.length;i+=2)c.lineTo(pts[i],pts[i+1]);c.stroke();c.restore();
+}
+function band(b,col,a,glow){
+ const c=cx;c.save();c.beginPath();c.rect(ox,oy,gw,gh);c.clip();
+ if(glow){c.shadowColor=col;c.shadowBlur=9*dpr;}
+ c.fillStyle=rgba(col,a);const y1=yOf(b[0]),y2=yOf(b[1]);c.fillRect(ox,y1,gw,y2-y1);c.restore();
+}
+function marker(x,y,dir,col){const c=cx,s=7*dpr;if(y<oy||y>oy+gh)return;c.fillStyle=col;c.beginPath();c.moveTo(x,y);c.lineTo(x-dir*s,y-s*0.8);c.lineTo(x-dir*s,y+s*0.8);c.closePath();c.fill();}
+function draw(){
+ const sc=SCH[S.scheme],c=cx;geom();
+ const g=c.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H)*0.72);g.addColorStop(0,sc.bg2);g.addColorStop(1,sc.bg);c.fillStyle=g;c.fillRect(0,0,W,H);
+ drawGrid(sc);
+ const lw=[1.5,2.5,4][S.th]*dpr;
+ if(S.ref){
+  if(S.ref.type==='gen'){const r=genPath(S.ref.par);r.band?band(r.band,sc.ref,0.45,0):stroke(r.pts,rgba(sc.ref,0.9),lw*0.85,0);}
+  else{const p=S.ref.pts,tb=TB[S.tb],q=new Float32Array(p.length);for(let i=0;i<p.length;i+=2){q[i]=ox+(p[i]/tb+S.xp)*dv;q[i+1]=yOf(p[i+1]);}if(q.length>2)stroke(q,rgba(sc.ref,0.9),lw*0.85,0);}
+ }
+ if(S.src==='gen'){const r=genPath({wave:S.wave,f:S.f,A:S.A,p0});r.band?band(r.band,sc.tr,0.85,sc.glow):stroke(r.pts,sc.tr,lw,sc.glow);}
+ else if(micState!=='off'&&buf){const p=micPath();if(p&&p.length>2)stroke(p,sc.tr,lw,sc.glow);}
+ marker(ox,yOf(0),-1,rgba(sc.txt,0.9));
+ if(S.trig)marker(ox+gw,yOf(S.tl*VD[S.vd]),1,rgba(sc.txt,0.9));
+}
+function trigPhase(w,x){if(!(x>-1&&x<1))return null;if(w==='sine')return Math.asin(x)/(2*Math.PI);if(w==='triangle')return x/4;if(w==='sawtooth')return x/2;return 0;}
+let mT=0;
+function frame(ts){
+ requestAnimationFrame(frame);
+ if(!vis||!W)return;
+ if(S.run){
+  if(S.src==='gen'){const tp=S.trig?trigPhase(S.wave,S.tl*VD[S.vd]/S.A):null;trOK=tp!==null;if(tp!==null)p0=tp;else p0+=0.137;}
+  else if(micState!=='off'&&an)an.getFloatTimeDomainData(buf);
+ }
+ if(ts-mT>200){mT=ts;if(S.src==='mic'&&micState!=='off'&&S.run)measureMic();if(S.src==='mic'&&micState==='off')$('ox-lvl').style.width='0';updReads();updOv();}
+ draw();
+}
+
+/* ---------- UI ---------- */
+$('ox-reads').innerHTML=RD.map(r=>'<div class="ox-rd" data-k="'+r[0]+'"><div class="ox-rn">'+r[1]+'<span>'+r[2]+'</span></div><div class="ox-rv"><span class="v">—</span><small class="u"></small></div><button class="ox-eye" type="button" aria-pressed="false" aria-label="Hide '+r[1].toLowerCase()+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle><path class="c" d="M3 3l18 18"></path></svg></button></div>').join('');
+$('ox-pre').innerHTML=PRE.map(f=>'<button class="ox-btn" type="button" data-f="'+f+'">'+(f>=1000?f/1000+' kHz':f+' Hz')+'</button>').join('');
+$('ox-sw').innerHTML=Object.keys(SCH).map(k=>{const s=SCH[k];return '<button type="button" data-s="'+k+'" aria-pressed="false"><svg viewBox="0 0 60 30" preserveAspectRatio="none"><rect width="60" height="30" fill="'+s.bg+'"></rect><path d="M0 10H60M0 20H60M20 0V30M40 0V30" stroke="'+s.grid+'" stroke-opacity=".35" stroke-width="1"></path><path d="M0 15 C8 2,16 2,22 15 S36 28,44 15 S56 4,60 10" fill="none" stroke="'+s.tr+'" stroke-width="2.4"></path></svg>'+s.n+'</button>';}).join('');
+
+const rows={};document.querySelectorAll('#oscx .ox-rd').forEach(el=>{rows[el.dataset.k]={el,v:el.querySelector('.v'),u:el.querySelector('.u'),b:el.querySelector('.ox-eye')};});
+function setRow(k,val,pre){
+ const r=rows[k],h=!!S.hide[k];
+ r.el.classList.toggle('hid',h);r.b.setAttribute('aria-pressed',h?'true':'false');
+ r.b.setAttribute('aria-label',(h?'Show ':'Hide ')+RD.find(x=>x[0]===k)[1].toLowerCase());
+ const v=h?'? ? ?':val?(pre||'')+val[0]:'—',u=h||!val?'':val[1];
+ if(r.v.textContent!==v)r.v.textContent=v;if(r.u.textContent!==u)r.u.textContent=u;
+}
+function meas(){return S.src==='gen'?{f:S.f,A:S.A}:{f:micState!=='off'?micF:null,A:micState!=='off'&&micAmp>0.0005?micAmp:null};}
+function updReads(){
+ const m=meas(),tb=TB[S.tb],vd=VD[S.vd],f=m.f,T=f?1/f:null,pre=S.src==='mic'?'≈ ':'';
+ setRow('f',f?[fF(f),'Hz']:null,pre);
+ setRow('T',T?fT(T):null,pre);
+ setRow('A',m.A?fV(m.A):null,pre);
+ setRow('L',f?[sig(VS/f),'m']:null,pre);
+ setRow('c',T?[sig(T/tb),'div']:null,pre);
+ setRow('p',m.A?[sig(m.A/vd),'div']:null,pre);
+}
+function updOv(){
+ const sc=SCH[S.scheme],tr=$('ox-otr');
+ $('ox-otl').textContent='CH1  '+vdTxt(S.vd);
+ $('ox-obl').textContent=tbTxt(S.tb);
+ const live=S.src==='gen'||micState!=='off';
+ tr.textContent=(S.run?'RUN':'STOP')+'   '+(S.trig?(live&&!trOK?'TRIG ?':'TRIG ↑'):'FREE RUN');
+ tr.classList.toggle('ox-stop',!S.run);
+ const scr=$('ox-scr');scr.style.setProperty('--stxt',sc.txt);scr.style.setProperty('--sbg',rgba(sc.bg,0.72));scr.style.setProperty('--sref',sc.ref);
+ $('ox-obr').hidden=!S.ref;
+ const msg=$('ox-msg');
+ if(S.src==='mic'&&micState==='off'){msg.hidden=false;msg.textContent='Start the microphone or load a recording to see a trace.';}else msg.hidden=true;
+}
+function sync(){
+ const gen=S.src==='gen',lock=!!S.ch;
+ $('ox-sg').setAttribute('aria-selected',gen);$('ox-sm').setAttribute('aria-selected',!gen);$('ox-sm').disabled=lock;
+ $('ox-gen').hidden=!gen;$('ox-mic').hidden=gen;
+ document.querySelectorAll('#ox-waves .ox-btn').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.w===S.wave);b.disabled=lock;});
+ const hf=!!S.hide.f||lock,ha=!!S.hide.A||lock;
+ $('ox-fbig').textContent=hf?'? ? ?':fF(S.f);$('ox-fu').hidden=hf;
+ if(document.activeElement!==$('ox-fs1'))$('ox-fs1').value=fToS(S.f);
+ $('ox-fin').hidden=hf;if(document.activeElement!==$('ox-fin'))$('ox-fin').value=S.f;
+ ['ox-fs1','ox-fin','ox-fd','ox-fm','ox-as','ox-ain'].forEach(id=>$(id).disabled=lock);
+ document.querySelectorAll('#ox-pre .ox-btn').forEach(b=>{b.disabled=lock;b.setAttribute('aria-pressed',+b.dataset.f===S.f);});
+ $('ox-pre').hidden=hf;
+ const h=$('ox-hear');h.hidden=hf;h.textContent=S.f<20?'Infrasound: below the range of human hearing (20 Hz to 20,000 Hz).':'Inside the range of human hearing (20 Hz to 20,000 Hz).';
+ $('ox-abig').textContent=ha?'? ? ?':sig(S.A);$('ox-au').hidden=ha;
+ if(document.activeElement!==$('ox-as'))$('ox-as').value=S.A;
+ $('ox-ain').hidden=ha;if(document.activeElement!==$('ox-ain'))$('ox-ain').value=S.A;
+ const sb=$('ox-snd');sb.setAttribute('aria-pressed',S.sound);sb.querySelector('span').textContent=S.sound?'Loudspeaker on':'Play through loudspeaker';
+ $('ox-tbv').textContent=tbTxt(S.tb);$('ox-vdv').textContent=vdTxt(S.vd);
+ $('ox-tbm').disabled=S.tb===0;$('ox-tbp').disabled=S.tb===TB.length-1;$('ox-vdm').disabled=S.vd===0;$('ox-vdp').disabled=S.vd===VD.length-1;
+ const tg=$('ox-trg');tg.textContent=S.trig?'On':'Off';tg.setAttribute('aria-pressed',S.trig);tg.classList.toggle('on',S.trig);
+ $('ox-tl').value=S.tl;$('ox-tl').disabled=!S.trig;
+ const lv=S.tl*VD[S.vd];$('ox-tlv').textContent=(lv>0?'+':lv<0?'−':'')+fV(Math.abs(lv)).join(' ');
+ $('ox-xp').value=S.xp;$('ox-yp').value=S.yp;
+ $('ox-xpv').textContent=(+S.xp).toFixed(1)+' div';$('ox-ypv').textContent=(+S.yp).toFixed(1)+' div';
+ const rb=$('ox-run');rb.textContent=S.run?'Stop (freeze trace)':'Run';rb.classList.toggle('stopped',!S.run);
+ $('ox-ref').textContent=S.ref?'Clear stored':'Store trace';
+ const mg=$('ox-mgo');mg.querySelector('span').textContent=micState==='mic'?'Stop microphone':'Start microphone';
+ $('ox-fplay').hidden=!fbuf;$('ox-fplay').textContent=micState==='file'?'Pause':'Play';
+ document.querySelectorAll('#ox-sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===S.scheme));
+ document.querySelectorAll('#ox-th .ox-btn').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===S.th));
+ document.querySelectorAll('#ox-gr .ox-btn').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===S.gr));
+ $('ox-c0').hidden=lock;$('ox-c1').hidden=!lock;
+ updReads();updOv();soundUpdate();
+ try{localStorage.setItem('oscx-prefs',JSON.stringify({scheme:S.scheme,th:S.th,gr:S.gr}));}catch(e){}
+}
+function setSrc(s){
+ if(s===S.src)return;
+ S.keep[S.src]={tb:S.tb,vd:S.vd};S.src=s;S.tb=S.keep[s].tb;S.vd=S.keep[s].vd;S.ref=null;S.run=true;
+ if(s==='gen'){stopMic();stopFile();}
+ sync();
+}
+const setF=f=>{if(!isFinite(f))return;S.f=clamp(f<10?Math.round(f*10)/10:Math.round(f),1,20000);sync();};
+const setA=a=>{if(!isFinite(a))return;S.A=clamp(Math.round(a*10)/10,0.1,8);sync();};
+
+$('ox-sg').onclick=()=>setSrc('gen');
+$('ox-sm').onclick=()=>setSrc('mic');
+document.querySelectorAll('#ox-waves .ox-btn').forEach(b=>b.onclick=()=>{S.wave=b.dataset.w;sync();});
+$('ox-fs1').oninput=e=>setF(sToF(+e.target.value));
+$('ox-fin').onchange=e=>setF(parseFloat(e.target.value));
+$('ox-fd').onclick=()=>setF(S.f/2);
+$('ox-fm').onclick=()=>setF(S.f*2);
+$('ox-pre').onclick=e=>{const b=e.target.closest('[data-f]');if(b)setF(+b.dataset.f);};
+$('ox-as').oninput=e=>setA(+e.target.value);
+$('ox-ain').onchange=e=>setA(parseFloat(e.target.value));
+$('ox-snd').onclick=()=>{S.sound=!S.sound;sync();};
+$('ox-tbm').onclick=()=>{S.tb=Math.max(0,S.tb-1);sync();};
+$('ox-tbp').onclick=()=>{S.tb=Math.min(TB.length-1,S.tb+1);sync();};
+$('ox-vdm').onclick=()=>{S.vd=Math.max(0,S.vd-1);sync();};
+$('ox-vdp').onclick=()=>{S.vd=Math.min(VD.length-1,S.vd+1);sync();};
+$('ox-trg').onclick=()=>{S.trig=!S.trig;sync();};
+$('ox-tl').oninput=e=>{S.tl=+e.target.value;sync();};
+$('ox-xp').oninput=e=>{S.xp=+e.target.value;sync();};
+$('ox-yp').oninput=e=>{S.yp=+e.target.value;sync();};
+$('ox-run').onclick=()=>{S.run=!S.run;sync();};
+$('ox-auto').onclick=()=>{
+ const m=meas();
+ if(m.f){const T=1/m.f;let i=TB.findIndex(t=>T/t<=5);S.tb=i<0?TB.length-1:i;}
+ if(m.A){let j=VD.findIndex(v=>m.A/v<=3.5);S.vd=j<0?VD.length-1:j;}
+ S.xp=0;S.yp=0;S.tl=0;S.trig=true;sync();
+};
+$('ox-ref').onclick=()=>{
+ if(S.ref){S.ref=null;sync();return;}
+ if(S.src==='gen')S.ref={type:'gen',par:{wave:S.wave,f:S.f,A:S.A,p0}};
+ else if(buf&&lastMic&&micState!=='off'){const {t0,a,b}=lastMic,sr=ac.sampleRate,st=Math.max(1,Math.floor((b-a+1)/6000)),arr=[];for(let s=a;s<=b;s+=st)arr.push((s-t0)/sr,buf[s]);S.ref={type:'pts',pts:Float32Array.from(arr)};}
+ sync();
+};
+$('ox-mgo').onclick=()=>{if(micState==='mic'){stopMic();sync();}else startMic();};
+$('ox-file').onchange=async e=>{
+ const fl=e.target.files&&e.target.files[0];if(!fl)return;
+ try{ensureAC();const ab=await fl.arrayBuffer();fbuf=await ac.decodeAudioData(ab);fname=fl.name;playFile();}
+ catch(err){$('ox-fst').textContent='That file could not be read. Try an MP3 or WAV file.';}
+ e.target.value='';
+};
+$('ox-fplay').onclick=()=>{if(micState==='file'){stopFile();sync();}else playFile();};
+$('ox-reads').onclick=e=>{const b=e.target.closest('.ox-eye');if(!b)return;const k=b.closest('.ox-rd').dataset.k;S.hide[k]=S.hide[k]?0:1;sync();};
+$('ox-hall').onclick=()=>{RD.forEach(r=>S.hide[r[0]]=1);sync();};
+$('ox-sall').onclick=()=>{RD.forEach(r=>S.hide[r[0]]=0);sync();};
+$('ox-sw').onclick=e=>{const b=e.target.closest('[data-s]');if(b){S.scheme=b.dataset.s;sync();}};
+$('ox-th').onclick=e=>{const b=e.target.closest('[data-v]');if(b){S.th=+b.dataset.v;sync();}};
+$('ox-gr').onclick=e=>{const b=e.target.closest('[data-v]');if(b){S.gr=+b.dataset.v;sync();}};
+
+/* ---------- challenge ---------- */
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function newCh(){
+ if(S.src!=='gen')setSrc('gen');
+ let tbV,dpc,f,n=0;do{tbV=pick([5e-5,1e-4,2e-4,5e-4,1e-3,2e-3,5e-3]);dpc=pick([2,2.5,4,5,8]);f=1/(tbV*dpc);}while((f<40||f>8000||(S.ch&&Math.abs(f-S.ch.f)<1))&&++n<60);
+ const vdV=pick([0.2,0.5,1,2]),pk=pick([1.5,2,2.5,3,3.5]);
+ f=Math.round(f*1000)/1000;
+ S.wave=pick(['sine','sine','square','triangle']);S.f=f;S.A=Math.round(vdV*pk*100)/100;
+ S.tb=TB.indexOf(tbV);S.vd=VD.indexOf(vdV);S.xp=0;S.yp=0;S.tl=0;S.trig=true;S.run=true;S.ref=null;
+ if(!S.ch)S.prevHide=Object.assign({},S.hide);
+ RD.forEach(r=>S.hide[r[0]]=1);
+ S.ch={f,A:S.A,tb:tbV,vd:vdV,dpc,pk,done:false};
+ ['qa','qt','qf'].forEach(k=>$('ox-'+k).value='');['ma','mt','mf'].forEach(k=>{$('ox-'+k).textContent='';$('ox-'+k).className='ox-mk';});
+ $('ox-work').hidden=true;sync();
+}
+function mark(id,ok){const m=$(id);m.textContent=ok?'✓':'✗';m.className='ox-mk '+(ok?'ok':'bad');}
+$('ox-new').onclick=newCh;$('ox-nxt').onclick=newCh;
+$('ox-chk').onclick=()=>{
+ const c=S.ch;if(!c)return;
+ const near=(x,t)=>isFinite(x)&&Math.abs(x-t)/t<=0.06;
+ const a=near(parseFloat($('ox-qa').value),c.A),t=near(parseFloat($('ox-qt').value)/1000,1/c.f),f=near(parseFloat($('ox-qf').value),c.f);
+ mark('ox-ma',a);mark('ox-mt',t);mark('ox-mf',f);
+ const r=a+t+f;if(!c.done){S.score[0]+=r;S.score[1]+=3;c.done=true;}
+ $('ox-scr2').textContent=r+' of 3 correct. This session: '+S.score[0]+' of '+S.score[1]+'.';
+};
+$('ox-rev').onclick=()=>{
+ const c=S.ch;if(!c)return;const T=1/c.f,w=$('ox-work');
+ w.textContent='';
+ const L=[
+  'Settings when the signal appeared: '+fT(c.tb).join(' ')+'/div and '+fV(c.vd).join(' ')+'/div.',
+  'Amplitude = '+sig(c.pk)+' div × '+fV(c.vd).join(' ')+'/div = '+sig(c.A)+' V',
+  'Time period = '+sig(c.dpc)+' div × '+fT(c.tb).join(' ')+'/div = '+sig(T*1000)+' ms',
+  'Frequency = 1 ÷ T = 1 ÷ '+sig(T,3)+' s = '+fF(c.f)+' Hz'
+ ];
+ L.forEach(s=>{const d=document.createElement('div');d.textContent=s;w.appendChild(d);});
+ w.hidden=false;
+};
+$('ox-end').onclick=()=>{S.ch=null;S.hide=Object.assign({},S.prevHide||{f:0,T:0,A:0,L:0,c:0,p:0});$('ox-scr2').textContent='';sync();};
+
+/* ---------- full screen ---------- */
+$('ox-fs').onclick=()=>{
+ const d=document;
+ if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d);return;}
+ const fn=R.requestFullscreen||R.webkitRequestFullscreen;
+ if(fn){try{const p=fn.call(R);if(p&&p.catch)p.catch(()=>{});}catch(e){}}
+};
+const onFS=()=>{const fs=(document.fullscreenElement||document.webkitFullscreenElement)===R;$('ox-fs').querySelector('span').textContent=fs?'Exit full screen':'Full screen';$('ox-bez').style.maxWidth=fs?Math.max(360,(R.clientHeight-300)*1.25+28)+'px':'';};
+document.addEventListener('fullscreenchange',onFS);document.addEventListener('webkitfullscreenchange',onFS);
+
+sync();
+requestAnimationFrame(frame);
+}
+</script>
+</div>
+</body>
+</html>
