@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murmur: the daily word game written by its players</title>
+<meta name="description" content="Guess today's secret word from clues written by other players, faintest first. Then add your own echo to a future puzzle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+#murmur-app{
+  --ink:#14213d;--muted:#4d5d76;--bg:#eef3fa;--card:#ffffff;--line:#d3dcea;
+  --teal:#0b6f71;--teal-dark:#085456;--teal-soft:#dcf1ef;
+  --violet:#5b3fa8;--violet-soft:#ece6fa;--green:#1f7a45;--rasp:#b3263e;--rasp-soft:#fbe5e9;
+  --sky1:#cddff4;--sky2:#efe6f8;
+  box-sizing:border-box;width:100%;height:100%;min-height:640px;
+  background:var(--bg);color:var(--ink);
+  font-family:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  font-size:16px;line-height:1.45;padding:16px 12px 28px;
+  -webkit-text-size-adjust:100%;
+}
+#murmur-app *,#murmur-app *::before,#murmur-app *::after{box-sizing:inherit;}
+#murmur-app .mm-wrap{max-width:560px;margin:0 auto;}
+#murmur-app .mm-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
+#murmur-app .mm-title{font-family:'Bricolage Grotesque','Figtree',sans-serif;font-weight:800;font-size:34px;letter-spacing:-0.02em;line-height:1;margin:0;}
+#murmur-app .mm-sub{font-size:14px;color:var(--muted);margin:4px 0 0;}
+#murmur-app .mm-headbtns{display:flex;gap:6px;}
+#murmur-app .mm-pill{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;}
+#murmur-app .mm-pill:hover{border-color:var(--teal);}
+#murmur-app .mm-pill[aria-expanded="true"]{background:var(--ink);color:#fff;border-color:var(--ink);}
+#murmur-app .mm-flock{display:block;width:100%;height:84px;border-radius:14px;background:linear-gradient(170deg,var(--sky1),var(--sky2));margin-bottom:14px;}
+#murmur-app .mm-panel{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px;}
+#murmur-app .mm-panel h2{font-family:'Bricolage Grotesque','Figtree',sans-serif;font-size:20px;margin:0 0 8px;font-weight:700;}
+#murmur-app .mm-panel p{margin:0 0 8px;}
+#murmur-app .mm-panel ul{margin:0 0 8px;padding-left:20px;}
+#murmur-app .mm-panel li{margin-bottom:4px;}
+#murmur-app .mm-bands{list-style:none;padding:0;margin:6px 0 0;}
+#murmur-app .mm-bands li{display:flex;gap:8px;align-items:baseline;}
+#murmur-app .mm-hidden{display:none !important;}
+#murmur-app .mm-tag{display:inline-block;font-size:12.5px;font-weight:600;color:var(--violet);background:var(--violet-soft);border-radius:999px;padding:3px 10px;margin-bottom:10px;}
+#murmur-app .mm-tiles{display:flex;justify-content:center;gap:5px;margin:2px 0 14px;}
+#murmur-app .mm-tile{flex:1 1 0;max-width:44px;aspect-ratio:1/1;border-radius:9px;background:var(--card);border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque','Figtree',sans-serif;font-weight:800;font-size:22px;color:var(--ink);text-transform:uppercase;}
+#murmur-app .mm-tile.mm-on{background:var(--green);border-color:var(--green);color:#fff;}
+#murmur-app .mm-tiles.mm-win .mm-tile{background:var(--teal);border-color:var(--teal);color:#fff;}
+#murmur-app .mm-tiles.mm-lose .mm-tile{background:var(--ink);border-color:var(--ink);color:#fff;}
+#murmur-app .mm-ladder{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:7px;}
+#murmur-app .mm-clue{position:relative;display:grid;grid-template-columns:76px 1fr auto;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;min-height:50px;overflow:hidden;}
+#murmur-app .mm-clue .mm-vol{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);}
+#murmur-app .mm-clue .mm-word{font-family:'Bricolage Grotesque','Figtree',sans-serif;font-weight:700;font-size:21px;line-height:1.1;word-break:break-word;}
+#murmur-app .mm-clue .mm-pct{font-size:13px;font-weight:600;color:var(--violet);white-space:nowrap;}
+#murmur-app .mm-clue .mm-bar{position:absolute;left:0;bottom:0;height:4px;background:var(--violet);opacity:0.55;border-radius:0 4px 0 0;}
+#murmur-app .mm-clue.mm-dim{background:transparent;border-style:dashed;}
+#murmur-app .mm-clue.mm-dim .mm-word{color:#8593a8;font-size:15px;font-family:inherit;font-weight:600;}
+#murmur-app .mm-clue.mm-solved{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal-soft);}
+#murmur-app .mm-clue.mm-new{animation:mmPop .45s ease-out;}
+@keyframes mmPop{0%{transform:scale(.97);opacity:.2}100%{transform:scale(1);opacity:1}}
+#murmur-app .mm-misses{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;min-height:4px;}
+#murmur-app .mm-chip{font-size:14px;font-weight:600;border-radius:999px;padding:3px 10px;background:var(--rasp-soft);color:var(--rasp);text-decoration:line-through;}
+#murmur-app .mm-chip.mm-skip{text-decoration:none;background:#e7ecf4;color:var(--muted);}
+#murmur-app .mm-form{display:flex;gap:8px;flex-wrap:wrap;}
+#murmur-app .mm-input{flex:1 1 180px;min-width:0;font:inherit;font-size:18px;font-weight:600;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:11px 14px;text-transform:uppercase;letter-spacing:0.04em;}
+#murmur-app .mm-input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft);}
+#murmur-app .mm-input::placeholder{text-transform:none;letter-spacing:0;color:#7d8aa0;font-weight:400;}
+#murmur-app .mm-btn{font:inherit;font-size:16px;font-weight:700;border-radius:12px;padding:11px 18px;cursor:pointer;border:2px solid var(--teal);background:var(--teal);color:#fff;}
+#murmur-app .mm-btn:hover{background:var(--teal-dark);border-color:var(--teal-dark);}
+#murmur-app .mm-btn.mm-ghost{background:var(--card);color:var(--teal-dark);}
+#murmur-app .mm-btn.mm-ghost:hover{background:var(--teal-soft);}
+#murmur-app .mm-btn:disabled{opacity:.5;cursor:default;}
+#murmur-app .mm-btn:focus-visible,#murmur-app .mm-pill:focus-visible{outline:3px solid var(--violet);outline-offset:2px;}
+#murmur-app .mm-msg{min-height:24px;margin:8px 2px 0;font-weight:600;color:var(--rasp);font-size:15px;}
+#murmur-app .mm-result h2{font-size:24px;}
+#murmur-app .mm-answer{font-family:'Bricolage Grotesque','Figtree',sans-serif;font-weight:800;color:var(--teal-dark);letter-spacing:0.02em;}
+#murmur-app .mm-sharebox{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:14px;white-space:pre;background:#f4f7fb;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0 10px;overflow-x:auto;}
+#murmur-app .mm-copyta{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;margin-top:8px;border:1.5px solid var(--line);border-radius:8px;padding:8px;}
+#murmur-app .mm-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+#murmur-app .mm-small{font-size:14px;color:var(--muted);}
+#murmur-app .mm-echo{border-color:var(--violet);background:linear-gradient(180deg,#fbf9ff,#ffffff);}
+#murmur-app .mm-echo h2{color:var(--violet);}
+#murmur-app .mm-echoword{font-family:'Bricolage Grotesque','Figtree',sans-serif;font-weight:800;font-size:40px;text-align:center;letter-spacing:0.03em;margin:4px 0 8px;color:var(--ink);}
+#murmur-app .mm-timer{height:8px;border-radius:999px;background:var(--violet-soft);overflow:hidden;margin-bottom:10px;}
+#murmur-app .mm-timer span{display:block;height:100%;width:100%;background:var(--violet);transform-origin:left center;}
+#murmur-app .mm-echo .mm-btn{background:var(--violet);border-color:var(--violet);}
+#murmur-app .mm-echo .mm-btn:hover{background:#47308a;border-color:#47308a;}
+#murmur-app .mm-echo .mm-input:focus{border-color:var(--violet);box-shadow:0 0 0 3px var(--violet-soft);}
+#murmur-app .mm-yday{border-color:var(--teal);}
+#murmur-app .mm-yday .mm-big{font-size:30px;line-height:1;}
+#murmur-app .mm-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin-bottom:12px;}
+#murmur-app .mm-stats b{display:block;font-family:'Bricolage Grotesque','Figtree',sans-serif;font-size:26px;line-height:1.1;}
+#murmur-app .mm-stats span{font-size:12px;color:var(--muted);}
+#murmur-app .mm-dist{display:flex;flex-direction:column;gap:4px;}
+#murmur-app .mm-dist div{display:grid;grid-template-columns:18px 1fr;gap:6px;align-items:center;font-size:13px;font-weight:600;}
+#murmur-app .mm-dist i{display:block;font-style:normal;background:#c9d4e4;color:var(--ink);border-radius:5px;padding:1px 7px;text-align:right;min-width:24px;}
+#murmur-app .mm-dist i.mm-cur{background:var(--teal);color:#fff;}
+@media (max-width:420px){
+  #murmur-app .mm-title{font-size:29px;}
+  #murmur-app .mm-clue{grid-template-columns:62px 1fr auto;gap:8px;padding:8px 10px;}
+  #murmur-app .mm-clue .mm-word{font-size:19px;}
+  #murmur-app .mm-echoword{font-size:34px;}
+  #murmur-app #mm-form .mm-input{flex-basis:100%;}
+  #murmur-app #mm-form .mm-btn{flex:1 1 0;}
+}
+@media (prefers-reduced-motion:reduce){#murmur-app .mm-clue.mm-new{animation:none;}}
+</style>
+</head>
+<body style="margin:0;background:#eef3fa;">
+<div id="murmur-app">
+ <div class="mm-wrap">
+  <div class="mm-head">
+   <div>
+    <h1 class="mm-title">Murmur</h1>
+    <p class="mm-sub" id="mm-sub">The daily word game written by its players</p>
+   </div>
+   <div class="mm-headbtns">
+    <button type="button" class="mm-pill" id="mm-helpbtn" aria-expanded="false" aria-controls="mm-help">How to play</button>
+    <button type="button" class="mm-pill" id="mm-statsbtn" aria-expanded="false" aria-controls="mm-statspanel">Stats</button>
+   </div>
+  </div>
+
+  <canvas class="mm-flock" id="mm-flock" aria-hidden="true"></canvas>
+
+  <section class="mm-panel mm-yday mm-hidden" id="mm-yday" aria-live="polite"></section>
+
+  <section class="mm-panel mm-hidden" id="mm-help">
+   <h2>How to play</h2>
+   <p>Find today's secret word. The clues are words that real players said when they saw it. They arrive <b>faintest first</b>: the rarest answers come first and get louder, until the last clue is what almost everyone said.</p>
+   <ul>
+    <li>You get one guess per clue. A wrong guess brings the next clue.</li>
+    <li>If a guess has the right number of letters, any letter in the right place turns green.</li>
+    <li>Try to solve it on as early a clue as you can.</li>
+   </ul>
+   <p>Then play the <b>Echo</b>: you see one word and get 10 seconds to type the first word it makes you think of. Your echo helps write a future puzzle. Tomorrow you'll see how it scored:</p>
+   <ul class="mm-bands">
+    <li><span>🎯</span><span><b>Sweet spot</b>: rare, but a few others thought it too (3 points)</span></li>
+    <li><span>🎵</span><span><b>In tune</b>: a fairly common answer (2 points)</span></li>
+    <li><span>🐑</span><span><b>Herd</b>: what lots of people said (1 point)</span></li>
+    <li><span>🐺</span><span><b>Lone wolf</b>: nobody else said it (0 points)</span></li>
+   </ul>
+   <p class="mm-small">A new Murmur arrives every day at midnight.</p>
+  </section>
+
+  <section class="mm-panel mm-hidden" id="mm-statspanel">
+   <h2>Your stats</h2>
+   <div class="mm-stats" id="mm-statgrid"></div>
+   <div class="mm-dist" id="mm-dist"></div>
+  </section>
+
+  <div id="mm-game">
+   <span class="mm-tag" id="mm-source">Gathering the flock…</span>
+   <div class="mm-tiles" id="mm-tiles" aria-label="Secret word letters"></div>
+   <ol class="mm-ladder" id="mm-ladder"></ol>
+   <div class="mm-misses" id="mm-misses" aria-label="Wrong guesses"></div>
+   <form class="mm-form" id="mm-form" autocomplete="off">
+    <input class="mm-input" id="mm-guess" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="24" placeholder="Your guess" aria-label="Your guess">
+    <button class="mm-btn" type="submit" id="mm-go">Guess</button>
+    <button class="mm-btn mm-ghost" type="button" id="mm-skip">Next clue</button>
+   </form>
+   <div class="mm-msg" id="mm-msg" aria-live="polite"></div>
+  </div>
+
+  <section class="mm-panel mm-result mm-hidden" id="mm-result" aria-live="polite">
+   <h2 id="mm-verdict"></h2>
+   <p id="mm-reveal"></p>
+   <div class="mm-sharebox" id="mm-sharebox"></div>
+   <div class="mm-row">
+    <button class="mm-btn" type="button" id="mm-share">Share result</button>
+    <span class="mm-small" id="mm-next"></span>
+   </div>
+   <div id="mm-copyfallback"></div>
+  </section>
+
+  <section class="mm-panel mm-echo mm-hidden" id="mm-echo" aria-live="polite"></section>
+ </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ===================== SETTINGS: edit these ===================== */
+  var CONFIG = {
+    API_URL: 'https://script.google.com/macros/s/AKfycbyVBZQXdQtYo1W4gc6xiLoQEHa7do8y1lkApaw7w92DQ5V1HUEyzZP-1aTQznRGRl4/exec',                       // paste the Google Apps Script web app URL here to switch on the crowd
+    LAUNCH: '2026-12-10',              // the date of Murmur #1 (YYYY-MM-DD)
+    SHARE_URL: 'drjonesphysics.com/murmur',
+    ECHO_AHEAD: 30,                    // today's echoes become a puzzle this many days later
+    MIN_ECHOES: 40,                    // crowd answers needed before a puzzle uses crowd clues
+    MIN_CLUE_COUNT: 3,                 // an answer must be given by at least this many players to be shown as a clue
+    ECHO_SECONDS: 10,
+    SWEET_MAX: 0.05,                   // shared, and given by 5% or fewer = sweet spot
+    TUNE_MAX: 0.15,                    // up to 15% = in tune; above = herd
+    MIN_SCORE_TOTAL: 20                // echoes needed before an echo can be scored
+  };
+
+  /* Starter puzzles. Clues run rarest first; the numbers are estimated percentages.
+     They are used until real echoes exist for a word. */
+  var SEED_TEXT = [
+    'LIGHTHOUSE:keeper 1,foghorn 2,rocks 4,beam 8,coast 14,sea 30',
+    'VOLCANO:pompeii 1,crater 3,ash 5,eruption 9,mountain 12,lava 35',
+    'PENGUIN:tuxedo 1,waddle 3,antarctica 5,ice 8,cold 12,bird 20',
+    'RAINBOW:prism 1,leprechaun 2,arc 4,gold 6,sky 10,colours 30',
+    'PIZZA:naples 1,oven 2,pepperoni 5,slice 7,italy 13,cheese 22',
+    'ROCKET:countdown 1,fuel 3,nasa 5,launch 8,moon 11,space 31',
+    'UMBRELLA:poppins 1,brolly 2,shelter 4,wet 7,dry 9,rain 44',
+    'DRAGON:komodo 1,knight 2,scales 4,wales 6,wings 8,fire 27',
+    'SNOWMAN:coal 1,melt 2,scarf 4,carrot 9,christmas 12,winter 15',
+    'CASTLE:turret 1,drawbridge 2,moat 4,knight 6,princess 9,king 14',
+    'BICYCLE:puncture 1,chain 2,helmet 4,pedal 6,ride 11,bike 26',
+    'ELEPHANT:ivory 1,memory 2,africa 5,grey 8,big 11,trunk 27',
+    'OCTOPUS:suckers 1,ink 3,squid 5,eight 9,sea 12,tentacles 26',
+    'CANDLE:vigil 1,wick 3,birthday 6,light 9,wax 12,flame 18',
+    'PIRATE:rum 1,plank 2,eyepatch 4,parrot 9,treasure 12,ship 16',
+    'MAGNET:compass 1,horseshoe 2,north 4,fridge 6,iron 8,attract 15',
+    'FIREWORK:rocket 1,sparkle 2,sky 4,november 6,bonfire 9,bang 17',
+    'HONEY:golden 1,toast 2,hive 4,sticky 6,sweet 11,bee 34',
+    'CLOCK:midnight 1,cuckoo 2,hands 5,alarm 8,tick 14,time 33',
+    'DINOSAUR:meteor 1,jurassic 3,rex 5,bones 7,fossil 9,extinct 13',
+    'ISLAND:castaway 1,palm 3,holiday 5,sand 7,beach 11,sea 16',
+    'GUITAR:amp 1,plectrum 2,chord 4,band 6,rock 10,strings 24',
+    'MIRROR:seven 1,selfie 2,image 4,face 8,glass 11,reflection 29',
+    'TEAPOT:china 1,cosy 2,spout 5,kettle 7,brew 9,cup 15',
+    'SPIDER:bath 1,silk 2,scary 5,eight 7,legs 10,web 33',
+    'TRAIN:choo 1,late 3,ticket 4,steam 6,station 10,track 14',
+    'MOON:howl 1,tide 2,cheese 4,crater 6,stars 9,night 15',
+    'FOOTBALL:wembley 1,referee 3,boots 4,pitch 6,kick 9,goal 18',
+    'CACTUS:ouch 1,succulent 2,mexico 4,prickly 7,spikes 11,desert 31',
+    'SANDWICH:earl 1,ham 3,picnic 4,filling 6,lunch 14,bread 33'
+  ];
+
+  /* The schedule: Murmur #1 uses WORDS[0], #2 uses WORDS[1], and so on.
+     Echoes on day n are collected for WORDS[n-1+ECHO_AHEAD].
+     Only ever ADD words to the END, so past and future days keep their words. */
+  var EXTRA_WORDS = ('GARDEN KITE ROBOT PANCAKE ANCHOR TELESCOPE BUTTERFLY WHISTLE LADDER IGLOO ' +
+    'BALLOON TORNADO SKELETON HELICOPTER PUMPKIN SUBMARINE CROWN JIGSAW LIBRARY WATERFALL ' +
+    'TRACTOR HEDGEHOG CAMERA POSTBOX SCARECROW ORCHESTRA BATTERY PARACHUTE KETTLE PILLOW ' +
+    'SHARK DESERT VIOLIN TREASURE ASTRONAUT BRIDGE CHOCOLATE LEMON WIZARD TIGER ' +
+    'SNAIL FOREST NEWSPAPER HAMMOCK BUBBLE PASSPORT KANGAROO SKATEBOARD TOOTHBRUSH GLACIER ' +
+    'MUSHROOM WINDMILL BEACH LANTERN PARROT SUNFLOWER TRUMPET MARATHON OWL SAUSAGE ' +
+    'PLANET BLANKET HURRICANE DOLPHIN CARNIVAL SPOON MOUNTAIN CROCODILE POPCORN ENVELOPE ' +
+    'THUNDER ZEBRA ICEBERG MUSEUM PEACOCK JELLYFISH BACKPACK HARBOUR TRAMPOLINE CHIMNEY ' +
+    'FEATHER ORANGE COMET SLIPPER PYRAMID MERMAID TOASTER SQUIRREL CARAVAN SNOWFLAKE').split(' ');
+  /* ================================================================ */
+
+  var VOLUMES = ['Whisper', 'Murmur', 'Mutter', 'Chatter', 'Call', 'Shout'];
+  var VERDICTS = ['Mind-reader!', 'Sharp!', 'Tuned in!', 'Steady!', 'Close call!', 'Phew!'];
+  var BANDS = {
+    sweet: { emoji: '🎯', name: 'Sweet spot', pts: 3, line: 'Rare, but a few others were on your wavelength.' },
+    tune:  { emoji: '🎵', name: 'In tune', pts: 2, line: 'A fairly common answer: you were in tune with the crowd.' },
+    herd:  { emoji: '🐑', name: 'Herd', pts: 1, line: 'Lots of people said that. Safe, but not surprising!' },
+    lone:  { emoji: '🐺', name: 'Lone wolf', pts: 0, line: 'Nobody else said it, so no points this time.' }
+  };
+
+  var SEED = {}, SEED_WORDS = [];
+  SEED_TEXT.forEach(function (row) {
+    var parts = row.split(':');
+    SEED_WORDS.push(parts[0]);
+    SEED[parts[0]] = parts[1].split(',').map(function (c) {
+      var bits = c.trim().split(' ');
+      return [bits[0], Number(bits[1])];
+    });
+  });
+  var WORDS = SEED_WORDS.concat(EXTRA_WORDS);
+
+  /* ---------- helpers ---------- */
+  var root = document.getElementById('murmur-app');
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { MEM[k] = v; } }
+  var MEM = {};
+  function load(k) {
+    try { var s = localStorage.getItem(k); if (s != null) return JSON.parse(s); } catch (e) { }
+    return MEM[k] || null;
+  }
+  function cap(w) { return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(); }
+  function lettersOnly(s) { return String(s || '').toUpperCase().replace(/[^\p{L}]/gu, ''); }
+  /* Echo normalising must match the server's normEcho(). */
+  function normEcho(s) {
+    var w = String(s || '').toLowerCase().trim().replace(/[^\p{L}]/gu, '');
+    if (w.length > 3 && /s$/.test(w) && !/(ss|us|is)$/.test(w)) w = w.slice(0, -1);
+    return w.slice(0, 24);
+  }
+  function validClue(clue, word) {
+    var c = clue.toUpperCase();
+    if (c.length < 2) return false;
+    if (c === word) return false;
+    if (word.indexOf(c) !== -1 && c.length >= 3) return false;
+    if (c.indexOf(word) !== -1) return false;
+    return true;
+  }
+  function fmtPct(p, approx) {
+    var s = p < 1 ? '<1%' : (p < 10 ? (Math.round(p * 10) / 10) : Math.round(p)) + '%';
+    return (approx ? '≈' : '') + s + ' said this';
+  }
+  function dayNumber() {
+    var now = new Date();
+    var t = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    var b = CONFIG.LAUNCH.split('-').map(Number);
+    var l = Date.UTC(b[0], b[1] - 1, b[2]);
+    return Math.max(1, Math.floor((t - l) / 86400000) + 1);
+  }
+  function wordAt(i) { return i < WORDS.length ? WORDS[i] : WORDS[i % WORDS.length]; }
+  function wordForDay(n) { return wordAt(n - 1); }
+  function echoWordForDay(n) { return wordAt(n - 1 + CONFIG.ECHO_AHEAD); }
+  function uid() {
+    var u = load('murmur:uid');
+    if (!u) { u = Math.random().toString(36).slice(2) + Date.now().toString(36); store('murmur:uid', u); }
+    return u;
+  }
+  function api(params) {
+    if (!CONFIG.API_URL) return Promise.reject(new Error('no server'));
+    var url = CONFIG.API_URL + (CONFIG.API_URL.indexOf('?') === -1 ? '?' : '&') +
+      Object.keys(params).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(params[k]); }).join('&');
+    var ctl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 7000);
+    return fetch(url, ctl ? { signal: ctl.signal } : {}).then(function (r) { return r.json(); })
+      .then(function (j) { clearTimeout(timer); return j; }, function (e) { clearTimeout(timer); throw e; });
+  }
+
+  /* Build a six-rung clue ladder from crowd tallies: rarest shared answers first, the most common last. */
+  function buildLadder(word, counts, total) {
+    if (!total || total < CONFIG.MIN_ECHOES) return null;
+    var list = Object.keys(counts).map(function (w) { return [w, counts[w]]; })
+      .filter(function (e) { return e[1] >= CONFIG.MIN_CLUE_COUNT && validClue(e[0], word); });
+    if (list.length < 6) return null;
+    list.sort(function (a, b) { return a[1] - b[1] || (a[0] < b[0] ? -1 : 1); });
+    var out = [];
+    for (var i = 0; i < 6; i++) {
+      var e = list[Math.round(i * (list.length - 1) / 5)];
+      out.push([e[0], e[1] / total * 100]);
+    }
+    return out;
+  }
+
+  /* ---------- state ---------- */
+  var N = dayNumber();
+  var S = null;                                  // today's game
+  var stats = load('murmur:stats') || { played: 0, won: 0, streak: 0, best: 0, lastWin: 0, lastDay: 0, dist: [0, 0, 0, 0, 0, 0], echoPts: 0, echoes: 0 };
+  var echoes = load('murmur:echoes') || [];      // [{day, word, answer, sent, scored, band, share}]
+  var yesterdayBand = null;
+
+  function save() { store('murmur:day:' + N, S); }
+
+  function resolvePuzzle() {
+    var saved = load('murmur:day:' + N);
+    if (saved && saved.clues && saved.word) return Promise.resolve(saved);
+    var word = wordForDay(N);
+    var fresh = function (w, clues, source, total) {
+      return { n: N, word: w, clues: clues, source: source, total: total || 0, guesses: [], revealed: 1,
+        status: 'playing', solvedOn: 0, letters: new Array(w.length).fill(false), echo: null };
+    };
+    var fallback = function () {
+      if (SEED[word]) return fresh(word, SEED[word], 'seed');
+      var w = SEED_WORDS[(N - 1) % SEED_WORDS.length];
+      return fresh(w, SEED[w], 'seed');
+    };
+    if (!CONFIG.API_URL) return Promise.resolve(fallback());
+    return api({ action: 'tally', word: word }).then(function (t) {
+      var ladder = t && t.ok ? buildLadder(word, t.counts || {}, t.total || 0) : null;
+      return ladder ? fresh(word, ladder, 'crowd', t.total) : fallback();
+    }, fallback);
+  }
+
+  /* ---------- rendering ---------- */
+  function renderTiles() {
+    var box = $('mm-tiles');
+    box.innerHTML = '';
+    var w = S.word, done = S.status !== 'playing';
+    box.className = 'mm-tiles' + (S.status === 'won' ? ' mm-win' : S.status === 'lost' ? ' mm-lose' : '');
+    var size = w.length > 9 ? 18 : w.length > 7 ? 20 : 22;
+    for (var i = 0; i < w.length; i++) {
+      var t = el('div', 'mm-tile' + (!done && S.letters[i] ? ' mm-on' : ''), (done || S.letters[i]) ? w[i] : '');
+      t.style.fontSize = size + 'px';
+      box.appendChild(t);
+    }
+    box.setAttribute('aria-label', 'Secret word, ' + w.length + ' letters');
+  }
+
+  function renderLadder(newIndex) {
+    var ol = $('mm-ladder');
+    ol.innerHTML = '';
+    var approx = S.source === 'seed';
+    var maxP = Math.max.apply(null, S.clues.map(function (c) { return c[1]; }));
+    var shown = S.status === 'playing' ? S.revealed : 6;
+    for (var i = 0; i < 6; i++) {
+      var li = el('li', 'mm-clue');
+      li.appendChild(el('span', 'mm-vol', VOLUMES[i]));
+      if (i < shown) {
+        li.appendChild(el('span', 'mm-word', cap(S.clues[i][0])));
+        li.appendChild(el('span', 'mm-pct', fmtPct(S.clues[i][1], approx)));
+        var bar = el('span', 'mm-bar');
+        bar.style.width = Math.max(3, S.clues[i][1] / maxP * 100) + '%';
+        li.appendChild(bar);
+        if (S.status === 'won' && i === S.solvedOn - 1) li.className += ' mm-solved';
+        if (i === newIndex) li.className += ' mm-new';
+      } else {
+        li.className += ' mm-dim';
+        li.appendChild(el('span', 'mm-word', i === shown ? 'A little louder next…' : ''));
+        li.appendChild(el('span', 'mm-pct', ''));
+      }
+      ol.appendChild(li);
+    }
+  }
+
+  function renderMisses() {
+    var box = $('mm-misses');
+    box.innerHTML = '';
+    S.guesses.forEach(function (g, i) {
+      if (S.status === 'won' && i === S.guesses.length - 1) return;
+      box.appendChild(g === '-' ? el('span', 'mm-chip mm-skip', 'skipped') : el('span', 'mm-chip', g));
+    });
+  }
+
+  function renderSource() {
+    var t = $('mm-source');
+    t.textContent = S.source === 'crowd'
+      ? 'Clues written by ' + S.total.toLocaleString('en-GB') + ' players'
+      : 'Starter puzzle: clues seeded until the crowd takes over';
+  }
+
+  function renderControls() {
+    var playing = S.status === 'playing';
+    $('mm-form').classList.toggle('mm-hidden', !playing);
+    $('mm-skip').textContent = S.revealed >= 6 ? 'Give up' : 'Next clue';
+  }
+
+  function shareText() {
+    var row = '';
+    var used = S.status === 'won' ? S.solvedOn : 6;
+    for (var i = 0; i < 6; i++) {
+      if (S.status === 'won' && i === S.solvedOn - 1) row += '🐦';
+      else if (i < used) row += '🟪';
+      else row += '⬜';
+    }
+    var lines = ['Murmur #' + N + ' ' + (S.status === 'won' ? S.solvedOn : 'X') + '/6', row];
+    if (yesterdayBand) lines.push('Echo: ' + BANDS[yesterdayBand].emoji + ' ' + BANDS[yesterdayBand].name.toLowerCase());
+    lines.push(CONFIG.SHARE_URL);
+    return lines.join('\n');
+  }
+
+  function renderResult() {
+    var box = $('mm-result');
+    if (S.status === 'playing') { box.classList.add('mm-hidden'); return; }
+    box.classList.remove('mm-hidden');
+    $('mm-verdict').textContent = S.status === 'won'
+      ? VERDICTS[S.solvedOn - 1] + ' Solved on clue ' + S.solvedOn
+      : 'Lost in the flock';
+    var r = $('mm-reveal');
+    r.innerHTML = '';
+    r.appendChild(document.createTextNode('The word was '));
+    r.appendChild(el('span', 'mm-answer', S.word));
+    r.appendChild(document.createTextNode('. ' + (S.status !== 'won'
+      ? 'Not even the shout gave it away today.'
+      : S.solvedOn <= 2 ? 'You heard it in the faintest whispers.'
+      : 'The crowd got louder until it came through.')));
+    $('mm-sharebox').textContent = shareText();
+    $('mm-copyfallback').innerHTML = '';
+    renderNext();
+  }
+
+  function renderNext() {
+    var now = new Date();
+    var mid = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    var mins = Math.max(0, Math.round((mid - now) / 60000));
+    $('mm-next').textContent = 'Next Murmur in ' + Math.floor(mins / 60) + 'h ' + (mins % 60) + 'm';
+  }
+
+  function renderAll(newIndex) {
+    renderSource(); renderTiles(); renderLadder(newIndex); renderMisses(); renderControls(); renderResult(); renderEcho();
+    flock.setTarget(S.status === 'playing' ? S.revealed : 7, S.status === 'won');
+  }
+
+  /* ---------- stats ---------- */
+  function finish() {
+    if (stats.lastDay === N) return;
+    stats.played++;
+    stats.lastDay = N;
+    if (S.status === 'won') {
+      stats.won++;
+      stats.dist[S.solvedOn - 1]++;
+      stats.streak = stats.lastWin === N - 1 ? stats.streak + 1 : 1;
+      stats.lastWin = N;
+      stats.best = Math.max(stats.best, stats.streak);
+    } else {
+      stats.streak = 0;
+    }
+    store('murmur:stats', stats);
+    renderStats();
+  }
+  function renderStats() {
+    var g = $('mm-statgrid');
+    g.innerHTML = '';
+    var streak = (stats.lastWin === N || stats.lastWin === N - 1) ? stats.streak : 0;
+    [[stats.played, 'Played'], [stats.played ? Math.round(stats.won / stats.played * 100) : 0, 'Win %'],
+     [streak, 'Streak'], [stats.echoPts, 'Echo points']].forEach(function (p) {
+      var d = el('div');
+      d.appendChild(el('b', null, String(p[0])));
+      d.appendChild(el('span', null, p[1]));
+      g.appendChild(d);
+    });
+    var dist = $('mm-dist');
+    dist.innerHTML = '';
+    var mx = Math.max(1, Math.max.apply(null, stats.dist));
+    stats.dist.forEach(function (v, i) {
+      var row = el('div');
+      row.appendChild(el('span', null, String(i + 1)));
+      var bar = el('i', (S && S.status === 'won' && S.solvedOn === i + 1) ? 'mm-cur' : '', String(v));
+      bar.style.width = Math.max(8, v / mx * 100) + '%';
+      row.appendChild(bar);
+      dist.appendChild(row);
+    });
+  }
+
+  /* ---------- guessing ---------- */
+  function msg(t) { $('mm-msg').textContent = t || ''; }
+
+  function advance() {
+    if (S.revealed >= 6) { S.status = 'lost'; finish(); save(); renderAll(); return; }
+    S.revealed++;
+    save();
+    renderAll(S.revealed - 1);
+  }
+
+  function guess(raw) {
+    if (S.status !== 'playing') return;
+    var g = lettersOnly(raw);
+    if (g.length < 2) { msg('Type a word first.'); return; }
+    var w = S.word;
+    if (S.guesses.indexOf(g) !== -1) { msg('You already tried ' + g + '.'); return; }
+    msg('');
+    S.guesses.push(g);
+    if (g === w || g === w + 'S' || g === w + 'ES') {
+      S.status = 'won';
+      S.solvedOn = S.revealed;
+      finish(); save(); renderAll();
+      $('mm-result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      return;
+    }
+    if (g.length === w.length) {
+      var hit = 0;
+      for (var i = 0; i < w.length; i++) if (g[i] === w[i]) { if (!S.letters[i]) hit++; S.letters[i] = true; }
+      msg(hit ? 'Not it, but ' + hit + ' new letter' + (hit > 1 ? 's are' : ' is') + ' in the right place.' : 'Not it. Here comes a louder clue.');
+    } else {
+      msg('Not it. Here comes a louder clue.');
+    }
+    advance();
+  }
+
+  $('mm-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var inp = $('mm-guess');
+    guess(inp.value);
+    inp.value = '';
+    if (S.status === 'playing') inp.focus();
+  });
+  $('mm-skip').addEventListener('click', function () {
+    if (S.status !== 'playing') return;
+    S.guesses.push('-');
+    msg('');
+    advance();
+  });
+
+  /* ---------- sharing ---------- */
+  $('mm-share').addEventListener('click', function () {
+    var text = shareText();
+    var coarse = window.matchMedia && window.matchMedia('(pointer:coarse)').matches;
+    var fallback = function () {
+      var box = $('mm-copyfallback');
+      box.innerHTML = '';
+      var ta = el('textarea', 'mm-copyta');
+      ta.value = text; ta.rows = 5; ta.readOnly = true;
+      box.appendChild(ta);
+      box.appendChild(el('p', 'mm-small', 'Copy the text above to share it.'));
+      ta.focus(); ta.select();
+    };
+    var copied = function () { $('mm-share').textContent = 'Copied!'; setTimeout(function () { $('mm-share').textContent = 'Share result'; }, 1800); };
+    if (coarse && navigator.share) {
+      navigator.share({ text: text }).catch(function (e) { if (e && e.name !== 'AbortError') fallback(); });
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(copied, fallback);
+    } else fallback();
+  });
+
+  /* ---------- the Echo ---------- */
+  var echoTimer = null;
+  function renderEcho() {
+    var box = $('mm-echo');
+    if (S.status === 'playing') { box.classList.add('mm-hidden'); return; }
+    box.classList.remove('mm-hidden');
+    box.innerHTML = '';
+    box.appendChild(el('h2', null, 'The Echo'));
+    if (S.echo && S.echo.answer) {
+      box.appendChild(el('p', null, 'Your echo for ' + S.echo.word + ' was “' + cap(S.echo.answer) + '”. It will help write a future Murmur.'));
+      box.appendChild(el('p', 'mm-small', CONFIG.API_URL
+        ? 'Come back tomorrow to see whether you hit the sweet spot.'
+        : 'Echo scoring starts once the crowd server is connected.'));
+      return;
+    }
+    if (S.echo && S.echo.missed) {
+      box.appendChild(el('p', null, 'The echo slipped away this time. There will be another tomorrow.'));
+      return;
+    }
+    box.appendChild(el('p', null, 'You will see one word. Type the first word it makes you think of, within ' + CONFIG.ECHO_SECONDS + ' seconds. Rare but shared answers score best.'));
+    var b = el('button', 'mm-btn', 'I’m ready');
+    b.type = 'button';
+    b.addEventListener('click', startEcho);
+    box.appendChild(b);
+  }
+
+  function startEcho() {
+    var word = echoWordForDay(N);
+    var box = $('mm-echo');
+    box.innerHTML = '';
+    box.appendChild(el('h2', null, 'The Echo'));
+    box.appendChild(el('div', 'mm-echoword', word));
+    var timer = el('div', 'mm-timer'); var bar = el('span'); timer.appendChild(bar); box.appendChild(timer);
+    var form = el('form', 'mm-form');
+    var inp = el('input', 'mm-input');
+    inp.type = 'text'; inp.maxLength = 24; inp.placeholder = 'First word you think of';
+    inp.setAttribute('autocomplete', 'off'); inp.setAttribute('autocapitalize', 'characters');
+    inp.setAttribute('autocorrect', 'off'); inp.spellcheck = false; inp.setAttribute('aria-label', 'Your echo for ' + word);
+    var go = el('button', 'mm-btn', 'Echo'); go.type = 'submit';
+    form.appendChild(inp); form.appendChild(go);
+    box.appendChild(form);
+    var note = el('div', 'mm-msg'); box.appendChild(note);
+    inp.focus();
+    var t0 = performance.now(), dur = CONFIG.ECHO_SECONDS * 1000, done = false;
+    var submit = function (timedOut) {
+      if (done) return;
+      var a = normEcho(inp.value);
+      if (!timedOut) {
+        if (a.length < 2) { note.textContent = 'Type a word.'; inp.focus(); return; }
+        if (a.toUpperCase() === word || word.indexOf(a.toUpperCase()) !== -1 && a.length >= 3) { note.textContent = 'Not the word itself! Try another.'; inp.value = ''; inp.focus(); return; }
+      }
+      done = true;
+      cancelAnimationFrame(echoTimer);
+      if (a.length < 2 || a.toUpperCase() === word) { S.echo = { word: word, missed: true }; save(); renderEcho(); return; }
+      S.echo = { word: word, answer: a };
+      save();
+      var rec = { day: N, word: word, answer: a, sent: false, scored: false };
+      echoes.push(rec);
+      stats.echoes++;
+      store('murmur:stats', stats);
+      store('murmur:echoes', echoes);
+      sendEcho(rec);
+      renderEcho();
+    };
+    form.addEventListener('submit', function (e) { e.preventDefault(); submit(false); });
+    var tick = function (now) {
+      var f = Math.max(0, 1 - (now - t0) / dur);
+      bar.style.transform = 'scaleX(' + f + ')';
+      if (f <= 0) { submit(true); return; }
+      echoTimer = requestAnimationFrame(tick);
+    };
+    echoTimer = requestAnimationFrame(tick);
+  }
+
+  function sendEcho(rec) {
+    if (!CONFIG.API_URL) return;
+    api({ action: 'echo', word: rec.word, echo: rec.answer, day: rec.day, uid: uid() }).then(function (r) {
+      if (r && r.ok) { rec.sent = true; store('murmur:echoes', echoes); }
+    }, function () { });
+  }
+
+  /* Score earlier echoes and show the latest result. */
+  function scoreEchoes() {
+    if (!CONFIG.API_URL) return;
+    echoes = echoes.filter(function (e) { return N - e.day <= 30; });
+    store('murmur:echoes', echoes);
+    echoes.forEach(function (e) { if (!e.sent) sendEcho(e); });
+    var pending = echoes.filter(function (e) { return e.sent && !e.scored && e.day < N && N - e.day <= 14; });
+    var shown = echoes.filter(function (e) { return e.scored && e.day === N - 1; })[0];
+    if (shown) { yesterdayBand = shown.band; showYesterday(shown); }
+    pending.forEach(function (e) {
+      api({ action: 'tally', word: e.word, mine: e.answer }).then(function (t) {
+        if (!t || !t.ok || (t.total || 0) < CONFIG.MIN_SCORE_TOTAL) return;
+        var mine = t.mine || 0, share = mine / t.total;
+        var band = mine <= 1 ? 'lone' : share <= CONFIG.SWEET_MAX ? 'sweet' : share <= CONFIG.TUNE_MAX ? 'tune' : 'herd';
+        e.scored = true; e.band = band; e.share = share; e.total = t.total;
+        stats.echoPts += BANDS[band].pts;
+        store('murmur:stats', stats);
+        store('murmur:echoes', echoes);
+        renderStats();
+        if (e.day === N - 1 || !shown) { yesterdayBand = e.day === N - 1 ? band : yesterdayBand; showYesterday(e); shown = e; }
+        if (S && S.status !== 'playing') $('mm-sharebox').textContent = shareText();
+      }, function () { });
+    });
+  }
+
+  function showYesterday(e) {
+    var b = BANDS[e.band], box = $('mm-yday');
+    box.innerHTML = '';
+    var row = el('div', 'mm-row');
+    row.appendChild(el('span', 'mm-big', b.emoji));
+    var txt = el('div');
+    txt.appendChild(el('b', null, (e.day === N - 1 ? 'Yesterday’s echo: ' : 'Your echo: ') + b.name + ' (+' + b.pts + ')'));
+    var pct = e.share * 100;
+    txt.appendChild(el('div', 'mm-small', e.word + ' → “' + cap(e.answer) + '”, given by ' +
+      (pct < 1 ? 'under 1%' : Math.round(pct) + '%') + ' of ' + e.total.toLocaleString('en-GB') + ' players. ' + b.line));
+    row.appendChild(txt);
+    box.appendChild(row);
+    box.classList.remove('mm-hidden');
+  }
+
+  /* ---------- panels ---------- */
+  function togglePanel(btn, panel, force) {
+    var open = force != null ? force : panel.classList.contains('mm-hidden');
+    panel.classList.toggle('mm-hidden', !open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  $('mm-helpbtn').addEventListener('click', function () { togglePanel(this, $('mm-help')); });
+  $('mm-statsbtn').addEventListener('click', function () { renderStats(); togglePanel(this, $('mm-statspanel')); });
+
+  /* ---------- the flock (canvas) ---------- */
+  var flock = (function () {
+    var cv = $('mm-flock'), ctx = cv.getContext('2d');
+    var W = 300, H = 84, dpr = 1, birds = [], target = 14, swirl = false, t = 0, last = 0, raf = 0;
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function bird(edge) {
+      var r = Math.sqrt(Math.random()), th = Math.random() * 6.283;
+      return { x: edge ? (Math.random() < 0.5 ? -10 : W + 10) : Math.random() * W, y: Math.random() * H,
+        vx: 0, vy: 0, u: r * Math.cos(th), v: r * Math.sin(th), ph: Math.random() * 6.283, s: 0.75 + Math.random() * 0.5 };
+    }
+    function resize() {
+      dpr = window.devicePixelRatio || 1;
+      W = cv.clientWidth || 300; H = cv.clientHeight || 84;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (still) draw();
+    }
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      ctx.strokeStyle = 'rgba(20,33,61,0.78)';
+      ctx.lineWidth = 1.3; ctx.lineCap = 'round';
+      for (var i = 0; i < birds.length; i++) {
+        var b = birds[i], s = 3 * b.s, f = (0.35 + 0.65 * Math.abs(Math.sin(t * 9 + b.ph))) * s;
+        ctx.beginPath();
+        ctx.moveTo(b.x - s, b.y - f);
+        ctx.quadraticCurveTo(b.x - s * 0.4, b.y - f * 0.2, b.x, b.y);
+        ctx.quadraticCurveTo(b.x + s * 0.4, b.y - f * 0.2, b.x + s, b.y - f);
+        ctx.stroke();
+      }
+    }
+    function step(now) {
+      var dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now; t += dt;
+      while (birds.length < target) birds.push(bird(true));
+      if (birds.length > target) birds.length = target;
+      /* Each bird keeps a place in a cloud that drifts, stretches and turns, like a murmuration. */
+      var cx = W / 2 + W * (swirl ? 0.3 : 0.26) * Math.sin(t * 0.21), cy = H / 2 + H * 0.12 * Math.sin(t * 0.47 + 1);
+      var rx = Math.min(W * 0.22, 40 + birds.length * 1.6) * (1 + 0.45 * Math.sin(t * 0.53)), ry = H * 0.3 * (1 + 0.35 * Math.cos(t * 0.67));
+      var rot = 0.5 * Math.sin(t * 0.29), cr = Math.cos(rot), sr = Math.sin(rot);
+      for (var i = 0; i < birds.length; i++) {
+        var b = birds[i];
+        var bend = 0.35 * Math.sin(t * 0.8 + b.u * 2.2);
+        var lx = b.u * rx + Math.sin(t * 1.7 + b.ph) * 5, ly = (b.v + bend * b.u) * ry + Math.cos(t * 1.3 + b.ph) * 4;
+        var tx = cx + lx * cr - ly * sr, ty = cy + lx * sr + ly * cr;
+        b.vx += ((tx - b.x) * 5 - b.vx * 2.2) * dt; b.vy += ((ty - b.y) * 5 - b.vy * 2.2) * dt;
+        b.x += b.vx * dt; b.y += b.vy * dt;
+      }
+      draw();
+      raf = requestAnimationFrame(step);
+    }
+    function start() { if (!still && !raf) { last = performance.now(); raf = requestAnimationFrame(step); } }
+    function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+    if ('ResizeObserver' in window) new ResizeObserver(resize).observe(cv); else window.addEventListener('resize', resize);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+    resize();
+    return {
+      setTarget: function (clues, won) {
+        target = 10 + clues * 13; swirl = !!won;
+        if (still) { while (birds.length < target) birds.push(bird(false)); birds.length = target; draw(); }
+        start();
+      }
+    };
+  })();
+
+  /* ---------- start ---------- */
+  setInterval(function () {
+    if (dayNumber() !== N) { location.reload(); return; }
+    if (S && S.status !== 'playing') renderNext();
+  }, 30000);
+
+  if (!load('murmur:seenHelp')) { togglePanel($('mm-helpbtn'), $('mm-help'), true); store('murmur:seenHelp', true); }
+  $('mm-sub').textContent = 'Murmur #' + N + ' · the daily word game written by its players';
+  flock.setTarget(1, false);
+  renderStats();
+  scoreEchoes();
+  resolvePuzzle().then(function (state) {
+    S = state;
+    save();
+    renderAll(0);
+  });
+  root.setAttribute('data-ready', '1');
+})();
+</script>
+</body>
+</html>
