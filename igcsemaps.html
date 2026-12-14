@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IGCSE Physics mind maps</title>
+<meta name="claude:search" content="Interactive revision mind maps for Edexcel International GCSE Physics (4PH1). Each topic is a zoomable concept map with coloured branches, dashed cross-links that explain how ideas connect, and a detail panel with equations, units, spec references and exam tips. Includes filters for equations, practicals and Physics-only content, plus a quiz mode that blurs the answers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html,body{height:100%;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#mm{--bg:light-dark(#ffffff,#111418);--ink:light-dark(#15181d,#e8ebf0);--mut:light-dark(#545e6c,#a6afbc);--line:light-dark(#e1e4e9,#2b3139);--dot:light-dark(#d3d8df,#262b33);--card:light-dark(#ffffff,#191d23);--lk:light-dark(#5b3fd6,#b0a2ff);--hi:light-dark(#ffd43b,#9c7a00);
+position:relative;height:100%;min-height:560px;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.45 'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',sans-serif;overflow:hidden}
+#mm *{box-sizing:border-box;min-width:0}
+#mm button{font:inherit;color:inherit;cursor:pointer}
+#mm button:focus-visible,#mm .nd:focus-visible{outline:3px solid var(--lk);outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="mm">
+
+<style>
+#mm .top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--card);position:relative;z-index:5}
+#mm h1{font-size:20px;margin:0;line-height:1.1;font-weight:700;letter-spacing:-.01em}
+#mm h1 small{display:block;font-size:13px;font-weight:400;color:var(--mut);margin-top:3px;letter-spacing:0}
+#mm .tabs{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;order:3;width:100%;padding-bottom:2px;scrollbar-width:thin}
+#mm .tab{flex:none}
+#mm .tab{border:1.5px solid var(--line);background:none;border-radius:999px;padding:7px 14px;min-height:40px;font-size:15px}
+#mm .tab span{color:var(--mut);margin-right:6px}
+#mm .tab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#mm .tab[aria-pressed=true] span{color:inherit;opacity:.7}
+#mm .tools{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+#mm .chip{border:1.5px solid var(--line);background:var(--card);border-radius:9px;padding:8px 12px;min-height:42px;font-size:14px}
+#mm .chip[aria-pressed=true]{background:var(--hi);border-color:var(--hi);color:#15181d}
+#mm .chip.lk[aria-pressed=true]{background:var(--lk);border-color:var(--lk);color:#fff}
+</style>
+<header class="top">
+  <h1>IGCSE Physics mind maps<small>Edexcel International GCSE 4PH1</small></h1>
+  <nav class="tabs" aria-label="Topics"></nav>
+  <div class="tools" role="toolbar" aria-label="Map tools">
+    <button class="chip lk" id="mm-links" aria-pressed="false">Highlight links</button>
+    <button class="chip" data-f="hq" aria-pressed="false">Equations</button>
+    <button class="chip" data-f="hr" aria-pressed="false">Practicals</button>
+    <button class="chip" data-f="hp" aria-pressed="false">Physics only</button>
+    <button class="chip" id="mm-quiz" aria-pressed="false">Quiz me</button>
+  </div>
+</header>
+
+<style>
+#mm .main{position:relative;flex:1}
+#mm .stage{position:absolute;inset:0;overflow:hidden;background-image:radial-gradient(var(--dot) 1.2px,transparent 1.4px);background-size:22px 22px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#mm .stage.grab{cursor:grabbing}
+#mm .world{position:absolute;left:0;top:0;transform-origin:0 0}
+#mm .world.anim{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+#mm .wires{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
+#mm .wires path{fill:none;transition:opacity .2s}
+#mm .w0{stroke-width:6;stroke-linecap:round}
+#mm .w1{stroke-width:2.2;opacity:.7}
+#mm .xl{stroke:var(--lk);stroke-width:1.8;stroke-dasharray:6 5;opacity:.3}
+#mm .nodes{position:absolute;left:0;top:0}
+#mm .nd{position:absolute;transition:opacity .2s,box-shadow .2s}
+#mm .ctr{background:var(--ink);color:var(--bg);border-radius:26px;padding:16px 20px;text-align:center;width:230px;cursor:pointer}
+#mm .ctr.long span{font-size:20px;line-height:1.15}
+#mm .ctr b{display:block;font-size:14px;font-weight:400;opacity:.75}
+#mm .ctr span{display:block;font-size:27px;font-weight:700;line-height:1.08;margin-top:2px}
+#mm .br{background:var(--c);color:#fff;border-radius:14px;padding:10px 15px;font-weight:700;font-size:17px;width:max-content;max-width:210px;line-height:1.2;cursor:pointer}
+#mm .lf{width:272px;background:color-mix(in srgb,var(--c) 8%,var(--card));border:1.5px solid color-mix(in srgb,var(--c) 42%,var(--card));border-radius:12px;padding:9px 12px 10px;cursor:pointer}
+#mm .lf:hover{border-color:var(--c)}
+#mm .lf .t{font-weight:700;font-size:15px;line-height:1.25}
+#mm .lf .q{display:inline-block;margin-top:6px;font-weight:700;font-size:15.5px;color:color-mix(in srgb,var(--c) 62%,var(--ink));background:var(--card);border-radius:7px;padding:2px 9px;border:1px solid color-mix(in srgb,var(--c) 30%,var(--card))}
+#mm .lf .s{font-size:13.5px;color:var(--mut);margin-top:4px;line-height:1.35}
+#mm .tgs{margin-top:7px;display:flex;gap:5px;flex-wrap:wrap}
+#mm .tg{font-style:normal;font-size:12px;border-radius:5px;padding:1px 7px;font-weight:700;line-height:1.5}
+#mm .tp{background:var(--ink);color:var(--bg)}
+#mm .tq{border:1.2px solid var(--ink)}
+#mm .lbl{position:absolute;transform:translate(var(--tx,-50%),-50%);display:none;background:var(--card);border:1.5px solid var(--lk);color:var(--ink);border-radius:9px;padding:5px 9px;font-size:13.5px;width:max-content;max-width:230px;line-height:1.3;text-align:center;z-index:3;pointer-events:none;box-shadow:0 2px 8px rgb(0 0 0/.08)}
+#mm .all .xl{opacity:.85;stroke-width:2.2}
+#mm .focus .nd:not(.on):not(.rel){opacity:.16}
+#mm .focus .w0,#mm .focus .w1{opacity:.13}
+#mm .focus .xl{opacity:.05}
+#mm .focus .lbl{display:none}
+#mm .xl.on{opacity:1!important;stroke-width:2.8}
+#mm .focus .lbl.on{display:block}
+#mm .lf.on{box-shadow:0 0 0 3.5px var(--c);border-color:var(--c)}
+#mm .lf.rel{box-shadow:0 0 0 2.5px var(--lk)}
+#mm .world[data-f] .lf{opacity:.18}
+#mm .world[data-f=hq] .lf.hq,#mm .world[data-f=hp] .lf.hp,#mm .world[data-f=hr] .lf.hr{opacity:1;box-shadow:0 0 0 3.5px var(--hi)}
+#mm .quiz .lf:not(.rev) .s,#mm .quiz .lf:not(.rev) .q{filter:blur(5px);opacity:.7}
+#mm .zbar{position:absolute;left:14px;bottom:14px;display:flex;gap:6px;z-index:2}
+#mm .zbar button{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:20px;line-height:1}
+#mm .zbar .fit{width:auto;padding:0 14px;font-size:14px}
+@media (max-width:760px){#mm .top{padding:10px 12px;gap:8px}#mm .tools{flex-wrap:nowrap;overflow-x:auto;margin-left:0;width:100%;padding-bottom:2px}#mm .chip{flex:none}#mm .hint{display:none}}
+#mm .hint{position:absolute;left:14px;top:12px;font-size:13px;color:var(--mut);background:color-mix(in srgb,var(--bg) 85%,transparent);padding:4px 8px;border-radius:7px;pointer-events:none;z-index:2}
+</style>
+<div class="main">
+  <div class="stage" tabindex="-1">
+    <div class="world">
+      <svg class="wires" aria-hidden="true"></svg>
+      <div class="nodes"></div>
+    </div>
+  </div>
+  <p class="hint">Drag to move · scroll or pinch to zoom · tap any box for detail</p>
+  <div class="zbar">
+    <button id="mm-in" aria-label="Zoom in">+</button>
+    <button id="mm-out" aria-label="Zoom out">−</button>
+    <button id="mm-fit" class="fit">Whole map</button>
+  </div>
+
+<style>
+#mm .panel{position:absolute;right:0;top:0;bottom:0;width:min(390px,100%);background:var(--card);border-left:1px solid var(--line);transform:translateX(104%);transition:transform .25s ease;overflow-y:auto;padding:18px 20px 32px;z-index:4;user-select:text}
+#mm .panel.open{transform:none}
+@media (max-width:760px){#mm .panel{top:auto;height:60%;width:100%;border-left:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;transform:translateY(104%);box-shadow:0 -6px 24px rgb(0 0 0/.12)}}
+#mm .px{float:right;width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:22px;margin:-4px -6px 0 8px}
+#mm .crumb{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:var(--c);border-radius:7px;padding:3px 9px}
+#mm .panel h2{font-size:28px;line-height:1.08;margin:10px 0 6px;letter-spacing:-.01em}
+#mm .meta{font-size:13.5px;color:var(--mut);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#mm .eqb{margin:14px 0 4px;padding:12px 14px;border-radius:12px;border:2px solid var(--c);font-size:21px;font-weight:700;color:color-mix(in srgb,var(--c) 62%,var(--ink))}
+#mm .ut{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 4px}
+#mm .ut td{padding:4px 6px;border-bottom:1px solid var(--line)}
+#mm .ut td:first-child{font-weight:700;width:3.2em}
+#mm .ut td:last-child{text-align:right;color:var(--mut);white-space:nowrap}
+#mm .panel ul{padding-left:20px;margin:14px 0}
+#mm .panel li{margin:6px 0;font-size:15.5px}
+#mm .tip{background:color-mix(in srgb,var(--hi) 22%,var(--card));border-radius:12px;padding:10px 13px;font-size:15px;margin:14px 0}
+#mm .tip b{display:block;font-size:13px;margin-bottom:2px}
+#mm .panel h3{font-size:15px;margin:20px 0 8px;color:var(--mut);font-weight:700}
+#mm .cx{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:11px;padding:9px 12px;margin:0 0 7px;font-size:14.5px;line-height:1.35}
+#mm .cx:hover{border-color:var(--lk)}
+#mm .cx b{display:block;font-size:15px}
+#mm .cx .dt{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:1px}
+#mm .cx.lnk{border-style:dashed;border-color:color-mix(in srgb,var(--lk) 55%,var(--card))}
+#mm .cx em{font-style:normal;color:var(--mut)}
+#mm .bx{border-radius:11px;background:color-mix(in srgb,var(--ink) 5%,var(--card));padding:9px 12px;margin:0 0 7px;font-size:14.5px;line-height:1.38}
+#mm .bx b{display:block;font-size:13px;color:var(--mut)}
+#mm .lede{font-size:15.5px;color:var(--mut);margin:6px 0 0}
+</style>
+  <aside class="panel" aria-live="polite" aria-label="Concept detail"></aside>
+</div>
+
+</div>
+
+<script>
+{
+const COL=['#1864ab','#0b7285','#6741d9','#c2410c','#c92a2a','#2b8a3e','#a61e4d'];
+const TN={1:'Forces and motion',2:'Electricity',3:'Waves',4:'Energy resources and energy transfers',5:'Solids, liquids and gases',6:'Magnetism and electromagnetism',7:'Radioactivity and particles',8:'Astrophysics'};
+
+const TOPICS=[
+{n:1,key:'forces',sh:'Forces and motion',title:'Forces and motion',
+b:[
+{t:'Describing motion',c:0,k:[
+ {id:'dt',t:'Distance–time graphs',s:'Gradient = speed',spec:'1.3',p:['Straight sloping line: constant speed — the steeper the line, the faster.','Horizontal line: stationary.','Curving upwards (getting steeper): speeding up. Curve flattening off: slowing down.','For a curve, draw a tangent and find its gradient to get the speed at that instant.']},
+ {id:'spd',t:'Average speed',eq:'average speed = distance moved ÷ time taken',u:[['v','average speed','m/s'],['s','distance moved','m'],['t','time taken','s']],spec:'1.4',p:['Average speed is total distance ÷ total time — the object may speed up and slow down along the way.','Convert first: km → m (× 1000), minutes → s (× 60).'],x:[[8,'Orbital speed v = 2πr ÷ T is distance ÷ time for one orbit (8.6).'],[3,'Measuring the speed of sound uses speed = distance ÷ time (3.25).']]},
+ {id:'acc',t:'Acceleration',eq:'a = (v − u) ÷ t',s:'Rate of change of velocity',u:[['a','acceleration','m/s²'],['v','final velocity','m/s'],['u','initial velocity','m/s'],['t','time taken','s']],spec:'1.6',p:['A negative acceleration is a deceleration (slowing down).','Velocity is speed in a stated direction, so changing direction at a steady speed is also an acceleration.']},
+ {id:'vt',t:'Velocity–time graphs',s:'Gradient = acceleration · area = distance',spec:'1.7, 1.8, 1.9',p:['Horizontal line: constant velocity (zero acceleration).','Straight line sloping up: constant acceleration. Sloping down: constant deceleration.','Area under the line = distance travelled. Split it into rectangles and triangles.'],tip:'Check the axis units before you calculate — minutes or km/h must be converted first.'},
+ {id:'suvat',t:'Speed–distance equation',eq:'v² = u² + 2as',s:'Use it when the time is not given',u:[['v','final speed','m/s'],['u','initial speed','m/s'],['a','acceleration','m/s²'],['s','distance moved','m']],spec:'1.10',p:['(final speed)² = (initial speed)² + (2 × acceleration × distance moved).','Starting from rest, u = 0, so v² = 2as.','Remember to square-root at the end to find v.']},
+ {id:'inv',t:'Investigating motion',s:'Light gates, data loggers, ticker timers',pr:1,spec:'1.5',p:['Measure distance with a metre rule or tape measure and time with a stopwatch — or use light gates and a data logger to remove reaction-time error.','Typical set-ups: a toy car or trolley down a ramp, a tennis ball dropped or rolled.','Plot distance–time or velocity–time graphs from your results.','Repeat readings and take a mean to improve reliability.']}
+]},
+{t:'Forces',c:3,k:[
+ {id:'eff',t:'Effects of forces',s:'Change speed, shape or direction',spec:'1.11',p:['A force can make an object speed up, slow down, change direction or change shape.','Forces are measured in newtons (N).']},
+ {id:'types',t:'Types of force',s:'Gravitational, electrostatic, magnetic, friction…',spec:'1.12',p:['Non-contact forces act at a distance: gravitational (weight), electrostatic, magnetic.','Contact forces: friction, air resistance (drag), tension, normal reaction, upthrust.'],x:[[2,'Electrostatic forces between charged objects — like charges repel, unlike attract (2.25).'],[6,'Magnetic forces, including the force on a current-carrying wire in a motor (6.12).']]},
+ {id:'vec',t:'Scalars and vectors',s:'Vectors have size and direction',spec:'1.13, 1.14',p:['Scalar: size (magnitude) only — distance, speed, mass, time, energy.','Vector: size and direction — displacement, velocity, acceleration, force, momentum.','Force is a vector, drawn as an arrow whose length shows its size.']},
+ {id:'res',t:'Resultant force',s:'Add forces in the same direction, subtract opposite ones',spec:'1.15',p:['For forces along a line, choose one direction as positive.','Resultant = 0: forces are balanced — the object stays at rest or keeps moving at constant velocity.','Resultant ≠ 0: the object accelerates in the direction of the resultant.']},
+ {id:'fric',t:'Friction',s:'Always opposes motion',spec:'1.16',p:['Acts between surfaces in contact, opposite to the direction of motion.','Air resistance and water resistance (drag) are frictional forces that increase with speed.','Friction transfers energy to the thermal store — surfaces heat up.'],x:[[4,'Energy wasted by friction lowers the efficiency of a device (4.4).']]}
+]},
+{t:'Force, mass and weight',c:4,k:[
+ {id:'fma',t:'Force, mass and acceleration',eq:'F = m × a',s:'Resultant force = mass × acceleration',u:[['F','resultant force','N'],['m','mass','kg'],['a','acceleration','m/s²']],spec:'1.17',p:['F must be the resultant force, not just one of the forces.','For the same force, a larger mass has a smaller acceleration.','1 N is the force that gives a 1 kg mass an acceleration of 1 m/s².'],x:[[8,'Gravity provides the force that keeps moons, planets and satellites in orbit (8.4).']]},
+ {id:'w',t:'Weight',eq:'W = m × g',s:'g = 10 N/kg on Earth',u:[['W','weight','N'],['m','mass','kg'],['g','gravitational field strength','N/kg']],spec:'1.18',p:['Mass (kg) is the amount of matter and is the same everywhere. Weight (N) is the gravitational force on that mass.','On Earth g = 10 N/kg, so a 2 kg bag has a weight of 20 N.','On the Moon g is about 1.6 N/kg: your weight is less, your mass is unchanged.'],x:[[8,'g is different on other planets and on the Moon (8.3).'],[5,'g appears again in pressure difference = height × density × g (5.7).']]},
+ {id:'n3',t:'Newton’s third law',s:'Equal and opposite forces on different objects',P:1,spec:'1.29',p:['If A exerts a force on B, then B exerts an equal and opposite force on A.','The two forces are the same type and act on different objects — so they never cancel each other out.','Example: your foot pushes backwards on the ground; the ground pushes you forwards.']},
+ {id:'tv',t:'Falling and terminal velocity',s:'Air resistance = weight → resultant 0 → constant speed',spec:'1.21',p:['At first only weight acts, so the object accelerates.','As speed increases, air resistance increases, so the resultant force — and the acceleration — decrease.','When air resistance equals weight the resultant force is zero: the object falls at terminal velocity.','Parachute opens: air resistance is now bigger than weight, so the skydiver decelerates to a new, lower terminal velocity.'],tip:'Say what happens to the resultant force at each stage, then use F = m × a to explain the acceleration.'}
+]},
+{t:'Stopping distances',c:6,k:[
+ {id:'stop',t:'Stopping distance',eq:'stopping distance = thinking distance + braking distance',spec:'1.19',p:['Thinking distance: travelled during the driver’s reaction time, before the brakes are applied.','Braking distance: travelled once the brakes are on, until the vehicle stops.']},
+ {id:'think',t:'Thinking distance',s:'Speed × reaction time',spec:'1.20',p:['Thinking distance is proportional to speed.','Made longer by: higher speed, or a longer reaction time from tiredness, alcohol, drugs or distractions such as a phone.']},
+ {id:'brake',t:'Braking distance',s:'Depends on speed, mass and road conditions',spec:'1.20',p:['Made longer by: higher speed, greater mass, wet or icy roads, worn tyres or worn brakes.','Braking distance is proportional to speed²: doubling the speed makes it four times longer.','Friction in the brakes transfers the car’s kinetic energy to thermal energy.'],tip:'Name the factor AND say which part of the stopping distance it affects.',x:[[4,'Work done by the brakes = force × distance = the kinetic energy ½mv² removed (4.11, 4.14).']]}
+]},
+{t:'Elasticity',c:5,k:[
+ {id:'fx',t:'Force–extension practical',s:'Springs, metal wires and rubber bands',pr:1,spec:'1.22',p:['Clamp the spring, measure its original length with a metre rule held vertically at eye level (avoids parallax). A pointer on the spring helps.','Add masses one at a time: a 100 g mass has a weight of 1 N (g = 10 N/kg).','Extension = new length − original length. Plot a force–extension graph.','Remove the masses one by one to check it returns to its original length.'],x:[[4,'A stretched spring stores energy in its elastic store (4.2).']]},
+ {id:'hooke',t:'Hooke’s law',s:'Extension ∝ force in the first straight-line region',spec:'1.23',p:['The initial linear region of a force–extension graph shows Hooke’s law: double the force, double the extension.','Past the limit of proportionality the graph curves.','Springs obey Hooke’s law over a wide range; a rubber band gives a curved graph.']},
+ {id:'elas',t:'Elastic behaviour',s:'Returns to its original shape when the force is removed',spec:'1.24',p:['Elastic: the material returns to its original shape once the deforming forces are removed.','Stretched past its elastic limit, it is permanently deformed.']}
+]},
+{t:'Momentum',c:2,k:[
+ {id:'p',t:'Momentum',eq:'p = m × v',P:1,u:[['p','momentum','kg m/s'],['m','mass','kg'],['v','velocity','m/s']],spec:'1.2, 1.25',p:['Momentum is a vector: choose one direction as positive, then momentum in the other direction is negative.']},
+ {id:'cons',t:'Conservation of momentum',s:'Total momentum before = total momentum after',P:1,spec:'1.27',p:['Holds in collisions and explosions when no external forces act.','Explosion or recoil from rest: total momentum before is zero, so the parts move apart with equal and opposite momentum.','Method: write total before = total after, then solve for the unknown mass or velocity.']},
+ {id:'fmom',t:'Force and momentum',eq:'F = (mv − mu) ÷ t',s:'Force = rate of change of momentum',P:1,u:[['F','force','N'],['m','mass','kg'],['v','final velocity','m/s'],['u','initial velocity','m/s'],['t','time taken','s']],spec:'1.28',p:['A bigger change in momentum, or a shorter time, means a larger force.']},
+ {id:'safe',t:'Safety features',s:'Longer collision time → smaller force',P:1,spec:'1.26',p:['Crumple zones, airbags, seat belts and cycle helmets all increase the time over which momentum changes.','The same change in momentum over a longer time gives a smaller force on the person, so fewer injuries.'],tip:'Full-mark chain: longer time → smaller rate of change of momentum → smaller force.'}
+]},
+{t:'Moments',c:1,k:[
+ {id:'mom',t:'Moment of a force',eq:'moment = force × perpendicular distance from the pivot',P:1,u:[['','moment','N m'],['','force','N'],['','perpendicular distance','m']],spec:'1.2, 1.30',p:['A moment is the turning effect of a force.','The distance must be measured at 90° to the line of action of the force.','Larger force or larger distance → larger moment: door handles are placed far from the hinge.']},
+ {id:'cog',t:'Centre of gravity',s:'The weight of an object acts through this point',P:1,spec:'1.31',p:['For a uniform, symmetrical object it is at the centre.','For a flat irregular shape: hang it freely from two different points with a plumb line; the centre of gravity is where the two lines cross.']},
+ {id:'pom',t:'Principle of moments',s:'Balanced: clockwise moments = anticlockwise moments',P:1,spec:'1.32',p:['For an object in equilibrium, total clockwise moment = total anticlockwise moment about any point.','The total upward force also equals the total downward force.','Take moments about a pivot or support so the unknown force there has no moment.']},
+ {id:'beam',t:'Beam on two supports',s:'Load moves towards a support → that support pushes up harder',P:1,spec:'1.33',p:['For a beam (a bridge or a plank) supported at each end, the two upward forces add up to the total weight.','As a heavy object moves towards one support, the upward force from that support increases and the force from the other support decreases.','Find the forces by taking moments about one support.']}
+]}
+],
+L:[
+ ['dt','spd','Gradient of a distance–time graph = speed'],
+ ['vt','acc','Gradient of a velocity–time graph = acceleration'],
+ ['inv','dt','Your results become these graphs'],
+ ['suvat','vt','Both describe constant acceleration — the area under v–t gives distance too'],
+ ['res','fma','Use the resultant force in F = m × a'],
+ ['fma','acc','A resultant force causes acceleration'],
+ ['res','tv','Terminal velocity: forces balance, resultant = 0'],
+ ['w','tv','Weight is the force pulling a falling object down'],
+ ['fric','tv','Air resistance is friction — it grows with speed'],
+ ['fric','brake','Brakes use friction to slow the vehicle'],
+ ['think','spd','Thinking distance = speed × reaction time'],
+ ['brake','suvat','From v² = u² + 2as, braking distance ∝ speed²'],
+ ['fma','fmom','(mv − mu) ÷ t = m(v − u) ÷ t = ma: the same law'],
+ ['n3','cons','Equal and opposite forces for the same time give equal and opposite changes in momentum'],
+ ['fmom','safe','Longer time → smaller force'],
+ ['vec','p','Momentum is a vector — signs matter in collisions'],
+ ['vec','res','Directions decide whether forces add or subtract'],
+ ['eff','elas','A force can change shape — temporarily or permanently'],
+ ['w','fx','Load on the spring = weight of the masses, W = mg'],
+ ['w','cog','Weight acts through the centre of gravity'],
+ ['mom','pom','Add up the moments on each side of the pivot'],
+ ['pom','beam','Take moments about one support']
+]},
+
+{n:2,key:'electricity',sh:'Electricity',title:'Electricity',
+b:[
+{t:'Mains electricity',c:4,k:[
+ {id:'ins',t:'Insulation and double insulation',s:'Stops you touching anything live',spec:'2.2',p:['Wires are coated in plastic, an electrical insulator.','Double-insulated appliances have a plastic case and no exposed metal, so they need no earth wire.']},
+ {id:'earth',t:'Earthing and fuses',s:'Earth wire + fuse cut off a faulty appliance',spec:'2.2',p:['A metal case is connected to the earth wire.','If the live wire touches the case, a large current flows to earth through the low-resistance earth wire.','This large current melts the fuse (fitted in the live wire), disconnecting the supply so the case is safe to touch.']},
+ {id:'cbk',t:'Circuit breakers',s:'Automatic switch that trips when the current is too big',spec:'2.2',p:['An electromagnet or sensor opens a switch when the current exceeds a set value.','Works faster than a fuse and can be reset rather than replaced.']},
+ {id:'heat2',t:'Heating effect of current',s:'Current in a resistor transfers energy → temperature rises',spec:'2.3',p:['Energy is transferred to the thermal store of the resistor.','Useful in kettles, toasters, electric heaters, hairdryers and irons.','Unwanted in cables and electronics.'],x:[[4,'Wasted heating lowers efficiency; Sankey diagrams show it (4.4, 4.5).']]},
+ {id:'piv',t:'Electrical power',eq:'P = I × V',s:'Use it to choose the right fuse',u:[['P','power','W'],['I','current','A'],['V','voltage','V']],spec:'2.4',p:['Fuse choice: work out I = P ÷ V, then pick the next fuse rating above it (usually 3 A, 5 A or 13 A).','Example: a 2300 W kettle on 230 V mains draws 10 A, so it needs a 13 A fuse.'],tip:'The fuse rating must be just above the normal current — not below it, and not far above it.',x:[[4,'Power is the rate of energy transfer, P = W ÷ t (4.16, 4.17).']]},
+ {id:'eivt',t:'Energy transferred',eq:'E = I × V × t',u:[['E','energy transferred','J'],['I','current','A'],['V','voltage','V'],['t','time','s']],spec:'2.5',p:['Time must be in seconds: minutes × 60, hours × 3600.']},
+ {id:'acdc',t:'a.c. and d.c.',s:'Mains is alternating; cells give direct current',spec:'2.6',p:['Alternating current (a.c.) keeps reversing direction. UK mains is 230 V a.c. at 50 Hz.','Direct current (d.c.) flows in one direction only, from a cell or battery.','On an oscilloscope: a.c. is a wave; d.c. is a flat horizontal line.'],x:[[6,'Generators produce a.c., and transformers only work with a.c. (6.16, 6.17).']]}
+]},
+{t:'Current, charge and voltage',c:0,k:[
+ {id:'curr',t:'Electric current',s:'Rate of flow of charge — electrons in metals',spec:'2.14, 2.16',p:['Current is the rate of flow of charge, measured in amperes (A) with an ammeter in series.','In metal wires the charge carriers are free electrons, which drift from − to +.','Conventional current is shown flowing from + to −.'],x:[[6,'A current produces a magnetic field around the wire (6.8).']]},
+ {id:'qit',t:'Charge',eq:'Q = I × t',u:[['Q','charge','C'],['I','current','A'],['t','time','s']],spec:'2.15',p:['1 coulomb is the charge passing a point when 1 A flows for 1 s.']},
+ {id:'volt',t:'Voltage',s:'Energy transferred per unit charge',spec:'2.20',p:['1 volt = 1 joule per coulomb.','Measured with a voltmeter connected in parallel across the component.']},
+ {id:'eqv',t:'Energy and charge',eq:'E = Q × V',u:[['E','energy transferred','J'],['Q','charge','C'],['V','voltage','V']],spec:'2.21',p:['Each coulomb passing through a 6 V cell gains 6 J.']},
+ {id:'vir',t:'Resistance',eq:'V = I × R',u:[['V','voltage','V'],['I','current','A'],['R','resistance','Ω']],spec:'2.13',p:['Resistance opposes the current: a bigger resistance means a smaller current for the same voltage.']}
+]},
+{t:'Series and parallel',c:2,k:[
+ {id:'ser',t:'Series circuits',s:'Same current everywhere · voltage is shared',spec:'2.8, 2.19',p:['The current is the same at every point.','The supply voltage is shared between the components.','Total resistance = R₁ + R₂ for two resistors in series.','The current depends on the supply voltage and on the number and type of components.']},
+ {id:'par',t:'Parallel circuits',s:'Same voltage across each branch',spec:'2.18',p:['Each branch has the full supply voltage across it.','The branch currents add up to the total current from the supply.','Adding another branch increases the total current drawn.']},
+ {id:'junc',t:'Current at a junction',s:'Current in = current out',spec:'2.17',p:['Charge is conserved: the total current entering a junction equals the total current leaving it.']},
+ {id:'use2',t:'Choosing series or parallel',s:'Home lighting is wired in parallel',spec:'2.7',p:['Parallel: each lamp gets the full mains voltage, can be switched on and off on its own, and the others stay on if one fails.','Series: a switch must be in series with whatever it controls; one break turns off everything in the loop.']}
+]},
+{t:'Components and I–V graphs',c:5,k:[
+ {id:'ivprac',t:'I–V investigation',s:'Ammeter in series, voltmeter in parallel',pr:1,spec:'2.9',p:['Circuit: supply, variable resistor, ammeter in series with the component, voltmeter across it.','Vary the variable resistor and record pairs of V and I readings.','Reverse the supply connections to get negative values.']},
+ {id:'ohm',t:'Wires and fixed resistors',s:'Straight line through the origin',spec:'2.9',p:['Current is directly proportional to voltage at constant temperature.','Resistance stays constant.']},
+ {id:'fil',t:'Filament lamp',s:'Curve: resistance rises as it heats up',spec:'2.9',p:['As the current increases, the filament gets hotter and its resistance increases, so the graph flattens off.']},
+ {id:'diode',t:'Diode',s:'Current flows in one direction only',spec:'2.9',p:['Very high resistance in the reverse direction — almost no current.','In the forward direction it conducts once the voltage passes a small threshold (about 0.6 V for a silicon diode).']},
+ {id:'rq',t:'Resistance and current',s:'Higher resistance → smaller current',spec:'2.10',p:['For the same voltage, increasing the resistance decreases the current.']},
+ {id:'ldr',t:'LDRs and thermistors',s:'Resistance falls with more light / higher temperature',spec:'2.11',p:['Light-dependent resistor (LDR): resistance decreases as light intensity increases — used in automatic night lights.','Thermistor: resistance decreases as temperature increases — used in thermostats and fire alarms.']},
+ {id:'led',t:'Lamps and LEDs',s:'Show that a current is flowing',spec:'2.12',p:['A lamp or LED lights up when there is a current, so it can be used as an indicator.','An LED is a diode that emits light, so it only lights when connected the right way round.']}
+]},
+{t:'Electric charge',c:6,k:[
+ {id:'cond2',t:'Conductors and insulators',s:'Metals conduct; plastics insulate',P:1,spec:'2.22',p:['Metals contain free electrons that can move, so they conduct.','Plastics, rubber and glass are insulators: their electrons are not free to move.']},
+ {id:'fric2',t:'Charging by friction',s:'Rubbing moves electrons from one insulator to the other',P:1,pr:1,spec:'2.23, 2.24',p:['Gaining electrons makes an object negative; losing electrons makes it positive.','Only electrons move — positive charges stay in place.','Practical: rub polythene or acetate rods with a cloth and bring them near a suspended charged rod.']},
+ {id:'attr',t:'Attraction and repulsion',s:'Like charges repel · unlike charges attract',P:1,spec:'2.25, 2.26',p:['Two negatively charged rods repel; a negative and a positive rod attract.','A charged balloon sticks to a wall: it repels (or attracts) electrons in the wall, so the nearby surface gets the opposite charge.'],x:[[1,'Electrostatic force is one of the non-contact forces (1.12).'],[7,'Repulsion between positive protons stops fusion at low temperature and pressure (7.26).']]},
+ {id:'dang2',t:'Dangers of static',s:'Sparks can ignite fuel vapour',P:1,spec:'2.27',p:['Fuel flowing through pipes when refuelling aircraft and tankers can build up charge and cause a spark.','The vehicle is earthed with a bonding wire so the charge flows away safely.']},
+ {id:'uses2',t:'Uses of static',s:'Photocopiers and inkjet printers',P:1,spec:'2.28',p:['Photocopier: a charged drum attracts toner powder to make the image.','Inkjet printer: charged ink droplets are steered by charged plates onto the paper.']}
+]}
+],
+L:[
+ ['curr','qit','Current is charge per second'],
+ ['volt','eqv','Voltage is energy per coulomb, so E = QV'],
+ ['eqv','eivt','Put Q = It into E = QV to get E = IVt'],
+ ['piv','eivt','Power is energy per second: E = P × t'],
+ ['vir','ser','Use V = IR for each resistor'],
+ ['vir','ohm','Constant R gives a straight line'],
+ ['fil','heat2','The filament heats up, so its resistance rises'],
+ ['rq','ldr','Their resistance changes with conditions'],
+ ['par','junc','Branch currents add up to the total'],
+ ['par','use2','Lights at home are in parallel'],
+ ['curr','cond2','Free electrons carry the current in metals'],
+ ['earth','piv','Fuse rating comes from I = P ÷ V'],
+ ['fric2','cond2','Only insulators keep their charge — conductors let it flow away'],
+ ['dang2','earth','Earthing gives charge a safe path away'],
+ ['acdc','curr','In a.c. the current keeps reversing'],
+ ['ivprac','fil','Record V and I to plot each graph'],
+ ['led','diode','An LED is a diode that gives out light'],
+ ['attr','uses2','Opposite charges attract toner or ink']
+]},
+
+{n:3,key:'waves',sh:'Waves',title:'Waves',
+b:[
+{t:'Wave basics',c:0,k:[
+ {id:'energy',t:'Waves transfer energy',s:'…and information, but not matter',spec:'3.4',p:['The medium (or field) oscillates about a fixed position; only energy and information travel with the wave.','Evidence: a duck on a pond bobs up and down as ripples pass, but is not carried along.'],x:[[4,'Electromagnetic radiation is one of the ways energy is transferred between stores (4.2).']]},
+ {id:'trans',t:'Transverse waves',s:'Oscillations perpendicular to the direction of energy transfer',spec:'3.2',p:['The oscillations are at 90° to the direction the wave travels.','They have crests (peaks) and troughs.','Examples: all electromagnetic waves (including light), ripples on water, a slinky or rope shaken side to side.']},
+ {id:'long',t:'Longitudinal waves',s:'Oscillations parallel to the direction of energy transfer',spec:'3.2',p:['The oscillations are along the direction the wave travels.','They are made of compressions (particles close together) and rarefactions (particles spread out).','Examples: sound, a slinky pushed and pulled along its length.']},
+ {id:'vfl',t:'The wave equation',eq:'v = f × λ',s:'wave speed = frequency × wavelength',u:[['v','wave speed','m/s'],['f','frequency','Hz'],['λ','wavelength','m']],spec:'3.5, 3.7',p:['Works for every wave: water, sound and all electromagnetic waves.','At a fixed speed, doubling the frequency halves the wavelength.','Convert first: kHz → Hz (× 1000), MHz → Hz (× 1 000 000), cm → m (÷ 100).'],tip:'Write the equation, substitute the numbers, then give the answer with its unit — each step can earn a mark.'}
+]},
+{t:'Describing a wave',c:1,k:[
+ {id:'amp',t:'Amplitude',s:'Maximum displacement from the rest position',u:[['A','amplitude','m']],spec:'3.3',p:['Measured from the undisturbed (rest) position to a crest — not from crest to trough.','A larger amplitude means the wave carries more energy.'],tip:'Measuring crest to trough gives twice the amplitude — a very common lost mark.'},
+ {id:'wl',t:'Wavelength (λ)',s:'Distance from one point to the same point on the next wave',u:[['λ','wavelength','m']],spec:'3.3',p:['For example crest to crest, trough to trough, or compression to compression.']},
+ {id:'freq',t:'Frequency (f)',s:'Number of waves passing a point each second',u:[['f','frequency','Hz']],spec:'3.3',p:['1 hertz (Hz) = one wave per second.','1 kHz = 1000 Hz; 1 MHz = 1 000 000 Hz.']},
+ {id:'per',t:'Period (T)',eq:'f = 1 ÷ T',s:'Time for one complete wave',u:[['f','frequency','Hz'],['T','time period','s']],spec:'3.3, 3.6',p:['Rearranged: T = 1 ÷ f.','Example: T = 0.02 s gives f = 1 ÷ 0.02 = 50 Hz.']},
+ {id:'wf',t:'Wavefronts',s:'Lines joining points that are in step, e.g. every crest',spec:'3.3',p:['Drawn as parallel lines in ripple-tank diagrams; the gap between neighbouring wavefronts is one wavelength.','The wave travels at 90° to its wavefronts.']}
+]},
+{t:'Wave behaviour',c:2,k:[
+ {id:'refl',t:'Reflection',s:'All waves can be reflected',spec:'3.9',p:['A wave bounces back from a boundary, with angle of incidence = angle of reflection.','Echoes are reflected sound; mirrors reflect light.']},
+ {id:'refr',t:'Refraction',s:'Speed changes at a boundary → direction changes',spec:'3.9',p:['All waves can be refracted.','Crossing into a new medium, the wave’s speed changes. Unless it arrives along the normal, its direction changes too.','The frequency stays the same, so the wavelength changes with the speed (v = f × λ).','Water waves slow down in shallower water; light slows down entering glass.']},
+ {id:'dop',t:'Doppler effect',s:'Moving source → observed frequency and wavelength change',spec:'3.8',p:['Source moving towards you: wavefronts are bunched up — shorter wavelength, higher frequency (higher pitch for sound).','Source moving away: wavefronts spread out — longer wavelength, lower frequency.','The speed of the wave itself does not change.','Example: an ambulance siren drops in pitch as it passes you.'],x:[[8,'Red-shift of light from distant galaxies is the Doppler effect — evidence that the universe is expanding (8.15–8.18).']]}
+]},
+{t:'Electromagnetic spectrum',c:3,k:[
+ {id:'emprop',t:'Shared properties',s:'All transverse · all travel at the same speed in a vacuum',spec:'3.10',p:['Light is one part of a continuous spectrum of electromagnetic (EM) waves.','All EM waves are transverse, transfer energy, and travel at the same speed in free space (a vacuum): 3 × 10⁸ m/s.','All can be reflected and refracted.'],x:[[8,'That speed, c, appears in the red-shift equation Δλ ÷ λ₀ = v ÷ c (8.16).']]},
+ {id:'emorder',t:'Order of the spectrum',s:'Radio → microwave → infrared → visible → ultraviolet → X-ray → gamma',spec:'3.11',p:['Left to right: wavelength decreases, frequency increases, energy increases.','Radio wavelengths can be kilometres long; gamma wavelengths are smaller than an atom.','Mnemonic: Rich Men In Vegas Use eXpensive Gadgets.']},
+ {id:'vis',t:'Colours of visible light',s:'Red (longest λ) → violet (shortest λ)',spec:'3.11',p:['Red, orange, yellow, green, blue, indigo, violet.','Red has the longest wavelength and lowest frequency of visible light; violet has the shortest wavelength and highest frequency.','A prism splits white light into these colours.'],x:[[8,'A star’s colour depends on its surface temperature: red stars are cooler, blue stars are hotter (8.7, 8.8).']]}
+]},
+{t:'EM uses and dangers',c:4,k:[
+ {id:'radio',t:'Radio waves',s:'Use: broadcasting and communications',spec:'3.12',p:['Used for radio and television broadcasting and for communications.']},
+ {id:'micro',t:'Microwaves',s:'Use: cooking, satellite transmissions · Danger: internal heating of body tissue',spec:'3.12, 3.13',p:['Uses: cooking food, satellite transmissions (and mobile phone signals).','Danger: absorbed by water in the body, causing internal heating of body tissue.']},
+ {id:'ir',t:'Infrared',s:'Use: heaters, night vision · Danger: skin burns',spec:'3.12, 3.13',p:['Uses: heaters, night-vision equipment (and remote controls, thermal cameras).','Danger: skin burns.'],x:[[4,'Hot objects transfer energy by infrared radiation; dark, matt surfaces are the best emitters and absorbers (4.6, 4.8).']]},
+ {id:'visu',t:'Visible light',s:'Use: optical fibres, photography',spec:'3.12',p:['Uses: optical fibres (communications, endoscopes) and photography.']},
+ {id:'uv',t:'Ultraviolet',s:'Use: fluorescent lamps · Danger: damage to surface cells, blindness',spec:'3.12, 3.13',p:['Uses: fluorescent lamps (and security marking, detecting forged banknotes).','Danger: damage to surface cells (sunburn, skin cancer) and blindness.']},
+ {id:'xray',t:'X-rays',s:'Use: seeing inside objects, including medical · Danger: mutation, cancer',spec:'3.12',p:['Use: observing the internal structure of objects and materials, including medical X-rays and airport baggage scanners.','Danger: ionising — can cause cell mutation and cancer.'],x:[[7,'X-rays and gamma rays are ionising, like nuclear radiation — they can damage cells and cause mutations (7.16).']]},
+ {id:'gamma',t:'Gamma rays',s:'Use: sterilising food and medical equipment · Danger: cancer, mutation',spec:'3.12, 3.13',p:['Uses: sterilising food and medical equipment (and radiotherapy to treat cancer).','Danger: ionising — can cause cancer and mutation.'],x:[[7,'Gamma rays are emitted from unstable nuclei; they are the most penetrating of alpha, beta and gamma (7.4, 7.5).']]},
+ {id:'protect',t:'Reducing the risk',s:'Limit exposure time, keep your distance, use shielding',spec:'3.13',p:['Keep exposure time short and stay as far from the source as possible.','Shielding: lead aprons and screens for X-rays, a metal mesh in microwave oven doors, sunscreen and UV-blocking sunglasses.','Radiographers stand behind a screen or leave the room during an X-ray.']}
+]},
+{t:'Light',c:5,k:[
+ {id:'law',t:'Law of reflection',eq:'angle of incidence = angle of reflection',s:'Both angles measured from the normal',spec:'3.14, 3.15, 3.16',p:['The normal is a construction line drawn at 90° to the surface where the ray hits it.','Draw ray diagrams with a ruler and arrows showing the direction of the light.']},
+ {id:'rlight',t:'Refraction of light',s:'Into glass: slows down and bends towards the normal',spec:'3.14, 3.16',p:['Entering a material with a higher refractive index (air → glass): light slows and bends towards the normal.','Leaving it (glass → air): light speeds up and bends away from the normal.','A ray travelling along the normal does not change direction.']},
+ {id:'n',t:'Refractive index',eq:'n = sin i ÷ sin r',s:'i in air, r inside the material',u:[['n','refractive index','no unit'],['i','angle of incidence','°'],['r','angle of refraction','°']],spec:'3.18',p:['n has no unit. Glass n ≈ 1.5, water n ≈ 1.33.','The larger n, the more the light slows down and bends.']},
+ {id:'blk',t:'Refraction practicals',s:'Rectangular block, semicircular block, prism',pr:1,spec:'3.17, 3.19',p:['Rectangular block: shine a narrow ray in at several angles, trace the rays, draw normals and measure i and r with a protractor.','Plot sin i (y-axis) against sin r (x-axis): the gradient is the refractive index n.','Semicircular block: aim the ray at the centre of the flat face; increase i until the refracted ray just runs along the flat face — that angle is the critical angle.','Triangular prism: shows refraction and splits white light into colours.'],tip:'Use a darkened room and a narrow beam; mark each ray with two crosses far apart to reduce error.'},
+ {id:'crit',t:'Critical angle (c)',eq:'sin c = 1 ÷ n',s:'Angle of incidence that gives an angle of refraction of 90°',u:[['c','critical angle','°'],['n','refractive index','no unit']],spec:'3.21, 3.22',p:['Measured inside the denser material (e.g. glass) at its boundary with air.','Glass (n = 1.5): c ≈ 42°. Diamond (n = 2.42): c ≈ 24° — so light is trapped easily and diamonds sparkle.']},
+ {id:'tir',t:'Total internal reflection',s:'Higher n → lower n, AND angle of incidence > c',spec:'3.20, 3.21',p:['Both conditions are needed: light travelling from a higher to a lower refractive index (e.g. glass → air), and the angle of incidence greater than the critical angle.','All the light is reflected; none escapes.','Uses: optical fibres (communications, endoscopes) and prisms in periscopes and binoculars.'],tip:'State BOTH conditions — examiners give a mark for each.'}
+]},
+{t:'Sound',c:6,k:[
+ {id:'snd',t:'Sound waves',s:'Longitudinal · need a medium · can be reflected and refracted',spec:'3.23',p:['A vibrating source makes compressions and rarefactions in the medium.','Sound needs a medium — it cannot travel through a vacuum, unlike light.','Echoes are reflected sound; sound can also be refracted.','In air it travels at about 330–340 m/s; faster in liquids and solids.']},
+ {id:'hear',t:'Range of human hearing',s:'20 Hz to 20 000 Hz',P:1,spec:'3.24',p:['Humans hear frequencies from 20 Hz to 20 000 Hz (20 kHz).','Above 20 kHz is ultrasound; below 20 Hz is infrasound.','The upper limit falls with age.']},
+ {id:'pitch',t:'Pitch',s:'Higher frequency → higher pitch',P:1,spec:'3.28',p:['Pitch depends on the frequency of vibration of the source.','On an oscilloscope, a higher pitch shows more waves across the screen.']},
+ {id:'loud',t:'Loudness',s:'Larger amplitude → louder',P:1,spec:'3.29',p:['Loudness depends on the amplitude of vibration of the source.','On an oscilloscope, a louder sound gives a taller trace.']},
+ {id:'osc',t:'Microphone and oscilloscope',s:'Turns a sound into a trace you can measure',P:1,pr:1,spec:'3.26, 3.27',p:['The microphone converts the pressure variations of the sound into an alternating voltage, which the oscilloscope displays.','Horizontal axis = time (set by the timebase, e.g. ms/div). Vertical axis = voltage (V/div).','To find frequency: divisions for one wave × timebase = period T, then f = 1 ÷ T.'],tip:'Example: one wave spans 4 divisions at 0.5 ms/div → T = 2 ms = 0.002 s → f = 500 Hz.',x:[[6,'Moving-coil microphones work by electromagnetic induction — the reverse of a loudspeaker (6.12, 6.15).']]},
+ {id:'sos',t:'Speed of sound in air',s:'Echo method or two microphones',P:1,pr:1,spec:'3.25',p:['Echo method: stand a measured distance d from a large wall, clap, and time the echo. The sound travels 2d, so v = 2d ÷ t.','Clap in time with the echoes and time 20 claps to reduce reaction-time error.','Two microphones a measured distance apart, connected to a timer or oscilloscope: v = distance between them ÷ time difference.','Expect about 330–340 m/s.'],tip:'In a 6-mark answer: name the equipment, say what you measure and with what, how you reduce error, and how you calculate v.',x:[[1,'Uses average speed = distance ÷ time (1.4).']]}
+]}
+],
+L:[
+ ['trans','emprop','All electromagnetic waves are transverse'],
+ ['long','snd','Sound is longitudinal'],
+ ['vfl','emprop','For EM waves v = 3 × 10⁸ m/s, so higher frequency means shorter wavelength'],
+ ['vfl','refr','At a boundary v changes but f does not — so λ changes'],
+ ['per','osc','Read T off the trace, then f = 1 ÷ T'],
+ ['freq','pitch','Higher frequency = higher pitch'],
+ ['amp','loud','Larger amplitude = louder'],
+ ['freq','dop','The observed frequency and wavelength change; the wave speed does not'],
+ ['refl','law','Every reflection obeys i = r'],
+ ['refl','sos','An echo is reflected sound — it travels 2d'],
+ ['refr','rlight','Light slowing in glass is refraction'],
+ ['n','crit','sin c = 1 ÷ n: higher n, smaller critical angle'],
+ ['crit','tir','TIR happens when i is bigger than c'],
+ ['tir','visu','Optical fibres trap light by total internal reflection'],
+ ['blk','n','Gradient of sin i against sin r = n'],
+ ['blk','crit','The semicircular block measures c directly'],
+ ['emorder','gamma','Highest frequency = most energy = most dangerous'],
+ ['emorder','vis','Visible light is a narrow band between infrared and ultraviolet'],
+ ['energy','emorder','EM waves carry energy — more at higher frequency'],
+ ['hear','freq','Hearing range is a range of frequencies'],
+ ['wf','refr','Wavefronts bend and bunch up when the wave slows']
+]},
+
+{n:4,key:'energy',sh:'Energy',title:'Energy resources and energy transfers',
+b:[
+{t:'Stores and transfers',c:0,k:[
+ {id:'stores',t:'Energy stores',s:'Chemical, kinetic, gravitational, elastic, thermal, magnetic, electrostatic, nuclear',spec:'4.2',p:['Chemical: fuels, food, batteries. Kinetic: anything moving. Gravitational: anything raised up.','Elastic: stretched or squashed objects. Thermal: hot objects. Magnetic, electrostatic and nuclear stores complete the list.'],x:[[5,'Heating raises the thermal store or changes state (5.8).']]},
+ {id:'trans4',t:'Energy transfers',s:'Mechanically, electrically, by heating, by radiation',spec:'4.2',p:['Mechanically: a force moves something (work done).','Electrically: a current transfers energy.','By heating: from hotter to cooler.','By radiation: light, infrared and sound waves.']},
+ {id:'cons4',t:'Conservation of energy',s:'Energy cannot be created or destroyed',spec:'4.3',p:['Energy is only transferred between stores; the total stays the same.','Energy that is not useful is usually dissipated to the surroundings as thermal energy.']},
+ {id:'eff',t:'Efficiency',eq:'efficiency = (useful energy output ÷ total energy output) × 100%',spec:'4.4',p:['Efficiency has no unit — give it as a decimal or a percentage.','Can also be calculated with power: useful power output ÷ total power output.','No real device is 100% efficient.']},
+ {id:'sank',t:'Sankey diagrams',s:'Arrow width shows the amount of energy',spec:'4.5',p:['Input on the left; useful output goes straight on; wasted output bends away.','Example: a filament lamp with 100 J in might give 10 J of light and 90 J of thermal energy — 10% efficient.'],tip:'Check that the outputs add up to the input — energy is conserved.'}
+]},
+{t:'Thermal energy transfer',c:3,k:[
+ {id:'cond4',t:'Conduction',s:'Vibrating particles pass energy to their neighbours',spec:'4.6',p:['Happens mainly in solids. Metals are the best conductors because free electrons carry energy quickly.','Non-metals, liquids and especially gases are poor conductors (insulators).'],x:[[5,'Particles in solids are close together and vibrate about fixed positions (5.10).']]},
+ {id:'conv',t:'Convection',s:'Hot fluid rises, cool fluid sinks',spec:'4.6, 4.7',p:['Only in fluids (liquids and gases).','Heated fluid expands, becomes less dense and rises; cooler, denser fluid sinks to replace it — a convection current.','Examples: a radiator heating a room, the element at the bottom of a kettle, sea breezes.'],x:[[5,'Less dense means less mass per volume: ρ = m ÷ V (5.3).']]},
+ {id:'rad4',t:'Thermal radiation',s:'Infrared waves — needs no medium',spec:'4.6, 4.8',p:['All objects emit infrared; hotter objects emit more.','It can travel through a vacuum (how energy reaches us from the Sun).','Dark, matt surfaces are the best absorbers and emitters; light, shiny surfaces are the poorest (they reflect).'],x:[[3,'Infrared is part of the electromagnetic spectrum (3.11, 3.12).']]},
+ {id:'heatprac',t:'Investigating heat transfer',s:'Conduction, convection and radiation experiments',pr:1,spec:'4.9',p:['Conduction: rods of different metals heated at one end — time how long until wax at the far end melts.','Convection: a crystal of potassium manganate(VII) in water heated at one side shows the convection current.','Radiation: a Leslie cube of hot water with an infrared detector, or identical cans painted different colours cooling — record temperature over time.'],tip:'Control variables: same starting temperature, same volume of water, same distance from the detector.'},
+ {id:'reduce',t:'Reducing energy transfer',s:'Insulation traps air; shiny surfaces reflect',spec:'4.10',p:['Loft and cavity-wall insulation, and double glazing, trap air or gas — a poor conductor that cannot form convection currents.','Draught excluders reduce convection; shiny foil behind radiators reflects infrared.','Vacuum flask: the vacuum stops conduction and convection; silvered walls reduce radiation; the stopper stops convection and evaporation.']}
+]},
+{t:'Work and power',c:2,k:[
+ {id:'wfd',t:'Work done',eq:'W = F × d',s:'Force × distance moved in the direction of the force',u:[['W','work done','J'],['F','force','N'],['d','distance moved','m']],spec:'4.11',p:['No movement in the direction of the force means no work is done.']},
+ {id:'weq',t:'Work done = energy transferred',s:'1 J of work transfers 1 J of energy',spec:'4.12',p:['Pushing a box against friction transfers energy to the thermal store of the surfaces.','Lifting an object transfers energy to its gravitational store.']},
+ {id:'pow',t:'Power',eq:'P = W ÷ t',s:'Rate of energy transfer or of doing work',u:[['P','power','W'],['W','work done','J'],['t','time taken','s']],spec:'4.16, 4.17',p:['1 watt = 1 joule per second.','A more powerful motor transfers the same energy in less time.'],x:[[2,'Electrical power P = I × V (2.4).']]}
+]},
+{t:'Kinetic and potential energy',c:4,k:[
+ {id:'gpe',t:'Gravitational potential energy',eq:'GPE = m × g × h',u:[['GPE','gravitational potential energy','J'],['m','mass','kg'],['g','gravitational field strength (10 on Earth)','N/kg'],['h','height','m']],spec:'4.13',p:['h is the change in height.','Weight × height = mg × h: the work done lifting the object.'],x:[[1,'Weight W = m × g, with g = 10 N/kg on Earth (1.18).']]},
+ {id:'ke',t:'Kinetic energy',eq:'KE = ½ × m × v²',u:[['KE','kinetic energy','J'],['m','mass','kg'],['v','speed','m/s']],spec:'4.14',p:['KE depends on speed squared: double the speed, four times the kinetic energy.','Square the speed before multiplying.'],x:[[1,'Brakes do work to remove KE — so braking distance ∝ speed² (1.20).']]},
+ {id:'ekc',t:'Energy changes',s:'GPE lost = KE gained (if no friction)',spec:'4.15',p:['A falling object: mgh = ½mv², so v = √(2gh) — the mass cancels.','Example: dropped from 5 m, v = √(2 × 10 × 5) = 10 m/s.','With air resistance, some energy is transferred to the thermal store, so the final KE is less.']}
+]},
+{t:'Generating electricity',c:5,k:[
+ {id:'fossil',t:'Fossil fuels',s:'Burn fuel → steam → turbine → generator',P:1,spec:'4.18, 4.19',p:['Chemical store → thermal (boils water) → kinetic (steam turns turbine) → electrical (generator).','For: reliable, large output, gas stations start quickly to meet demand.','Against: non-renewable; release carbon dioxide (climate change); coal releases sulfur dioxide (acid rain).'],x:[[6,'Generators work by electromagnetic induction; transformers step up the voltage for transmission (6.16, 6.18).']]},
+ {id:'nuc',t:'Nuclear power',s:'Fission heats water → steam → turbine → generator',P:1,spec:'4.18, 4.19',p:['Nuclear store → thermal → kinetic → electrical.','For: no carbon dioxide while running; a small mass of fuel releases huge amounts of energy; reliable.','Against: long-lived radioactive waste; expensive to build and decommission; risk of accidents; non-renewable.'],x:[[7,'A controlled chain reaction of U-235 fission, managed with control rods and a moderator (7.18–7.21).']]},
+ {id:'wind',t:'Wind',s:'Moving air turns the blades → generator',P:1,spec:'4.18, 4.19',p:['Kinetic store of the wind → kinetic store of the blades → electrical.','For: renewable, no fuel cost, no carbon dioxide while running.','Against: output depends on the wind; many turbines needed; some find them noisy or unsightly.']},
+ {id:'water',t:'Water: hydroelectric, tides and waves',s:'Moving or falling water turns turbines',P:1,spec:'4.18, 4.19',p:['Hydroelectric: water stored behind a dam (gravitational store) flows down through turbines.','For: renewable; hydroelectric can be switched on quickly when demand rises.','Against: dams flood valleys and damage habitats; tidal barrages affect estuaries; waves are unreliable.']},
+ {id:'geo',t:'Geothermal',s:'Hot rocks underground heat water to steam',P:1,spec:'4.18, 4.19',p:['Thermal store of hot rocks → steam → turbine → generator.','For: renewable, reliable, very little carbon dioxide.','Against: only practical in volcanic or tectonically active areas.']},
+ {id:'solar',t:'Solar heating and solar cells',s:'Sunlight heats water or makes electricity directly',P:1,spec:'4.18, 4.19',p:['Solar heating: black pipes absorb radiation and heat water flowing through them.','Solar cells transfer light energy directly to electrical energy.','For: renewable, no carbon dioxide while running, good for remote places.','Against: nothing at night, less when cloudy, low output per square metre.'],x:[[7,'The Sun’s energy comes from nuclear fusion (7.25).']]},
+ {id:'renew',t:'Renewable or non-renewable?',s:'Weigh reliability, cost and environmental impact',P:1,spec:'4.19',p:['Renewable resources are replenished: wind, water, solar, geothermal.','Non-renewable resources will run out: fossil fuels and nuclear fuel.','Compare: reliability, set-up and running costs, carbon dioxide and other pollution, effect on landscape and wildlife.'],tip:'In "evaluate" questions give advantages AND disadvantages, then a reasoned conclusion.'}
+]}
+],
+L:[
+ ['cons4','eff','Useful + wasted = total, so efficiency can never exceed 100%'],
+ ['eff','sank','Read the useful and total energy off the arrows'],
+ ['trans4','wfd','Transferring energy mechanically = doing work'],
+ ['wfd','weq','Work done is energy transferred'],
+ ['weq','pow','Power = energy transferred per second'],
+ ['gpe','ekc','GPE lost …'],
+ ['ke','ekc','… = KE gained'],
+ ['stores','gpe','Gravitational store'],
+ ['stores','ke','Kinetic store'],
+ ['rad4','reduce','Shiny surfaces reflect infrared'],
+ ['conv','reduce','Trapped air cannot form convection currents'],
+ ['cond4','reduce','Air and foam are poor conductors'],
+ ['heatprac','rad4','Matt black surfaces emit most radiation'],
+ ['trans4','rad4','Radiation is one of the transfer pathways'],
+ ['fossil','nuc','Both boil water to drive a turbine'],
+ ['renew','fossil','Fossil fuels will run out'],
+ ['renew','wind','Renewable, but not always available'],
+ ['sank','fossil','Power stations waste much of their energy as heat']
+]},
+
+{n:5,key:'solids',sh:'Solids, liquids, gases',title:'Solids, liquids and gases',
+b:[
+{t:'Density',c:0,k:[
+ {id:'rho',t:'Density',eq:'ρ = m ÷ V',u:[['ρ','density','kg/m³'],['m','mass','kg'],['V','volume','m³']],spec:'5.3',p:['Water has a density of 1000 kg/m³ (1 g/cm³).','Objects denser than water sink; less dense objects float.'],x:[[4,'Hot fluids expand, become less dense and rise — convection (4.7).']]},
+ {id:'rhoprac',t:'Measuring density',s:'Measure mass and volume directly',pr:1,spec:'5.4',p:['Regular solid: mass on a balance; measure its sides with a ruler or vernier callipers, then calculate the volume.','Irregular solid: lower it into a displacement can or measuring cylinder; the volume of water displaced = its volume.','Liquid: weigh an empty then filled measuring cylinder; read the volume at the bottom of the meniscus at eye level.']}
+]},
+{t:'Pressure',c:3,k:[
+ {id:'pfa',t:'Pressure',eq:'p = F ÷ A',u:[['p','pressure','Pa (N/m²)'],['F','force','N'],['A','area','m²']],spec:'5.5',p:['A bigger area spreads the force and lowers the pressure: snowshoes, wide tractor tyres.','A small area gives high pressure: sharp knives, drawing pins.'],x:[[1,'The force is often a weight, W = m × g (1.18).']]},
+ {id:'pall',t:'Pressure in fluids',s:'Acts equally in all directions at a point',spec:'5.6',p:['At any point in a gas or liquid at rest, the pressure acts equally in all directions.','Water spurts out sideways from holes in a bottle — further from the lower holes.']},
+ {id:'phrg',t:'Pressure difference',eq:'p = h × ρ × g',s:'Pressure increases with depth and density',u:[['p','pressure difference','Pa'],['h','height (depth)','m'],['ρ','density','kg/m³'],['g','gravitational field strength','N/kg']],spec:'5.7',p:['Example: 10 m down in water, p = 10 × 1000 × 10 = 100 000 Pa extra.','Dams are thicker at the bottom; divers feel more pressure the deeper they go.']}
+]},
+{t:'Change of state',c:4,k:[
+ {id:'part',t:'Particles in solids, liquids and gases',s:'Arrangement and motion',P:1,spec:'5.10',p:['Solid: particles close together in a regular pattern, vibrating about fixed positions.','Liquid: close together but irregular, able to slide past each other.','Gas: far apart, moving quickly and randomly in all directions.'],x:[[4,'Conduction: vibrating particles pass energy on (4.6).']]},
+ {id:'heatsys',t:'Heating a system',s:'Raises the temperature OR changes the state',P:1,spec:'5.8',p:['Energy transferred to a system increases its internal energy.','Either the particles move faster (temperature rises) or the energy breaks the forces between particles (change of state at constant temperature).'],x:[[4,'Heating is one of the energy transfer pathways (4.2).']]},
+ {id:'melt',t:'Melting, evaporation and boiling',s:'Boiling happens throughout; evaporation only at the surface',P:1,spec:'5.9',p:['Melting: solid → liquid at the melting point.','Boiling: liquid → gas throughout the liquid, at the boiling point.','Evaporation: the fastest particles escape from the surface at any temperature, so the liquid left behind cools down.']},
+ {id:'ttgraph',t:'Temperature–time graph',s:'Flat sections during a change of state',P:1,pr:1,spec:'5.11',p:['Heat crushed ice (or cool stearic acid) and record the temperature at regular intervals.','Temperature stays constant while the state is changing, because the energy is breaking bonds between particles rather than raising their kinetic energy.']},
+ {id:'shc',t:'Specific heat capacity',s:'Energy to raise 1 kg by 1 °C',P:1,u:[['c','specific heat capacity','J/(kg °C)']],spec:'5.2, 5.12',p:['Water has a high specific heat capacity, 4200 J/(kg °C): it takes a lot of energy to heat up and releases a lot as it cools.']},
+ {id:'mct',t:'Thermal energy change',eq:'ΔQ = m × c × ΔT',P:1,u:[['ΔQ','change in thermal energy','J'],['m','mass','kg'],['c','specific heat capacity','J/(kg °C)'],['ΔT','change in temperature','°C']],spec:'5.13',p:['ΔT is a change, so it is the same in °C and in K.']},
+ {id:'shcprac',t:'Measuring specific heat capacity',s:'Heater, thermometer and joulemeter',P:1,pr:1,spec:'5.14',p:['Measure the mass of a metal block (or water); insert an electric heater and a thermometer.','Measure the energy supplied with a joulemeter, or use E = I × V × t.','c = energy supplied ÷ (mass × temperature rise).','Insulate the block: energy lost to the surroundings makes the value too high.']}
+]},
+{t:'Gas molecules',c:2,k:[
+ {id:'gasp',t:'Gas pressure',s:'Molecules colliding with the walls',spec:'5.15',p:['Gas molecules move randomly at high speed.','Each collision with a wall exerts a force; the force per unit area is the pressure.']},
+ {id:'abs0',t:'Absolute zero',s:'−273 °C: the lowest possible temperature',spec:'5.16',p:['At absolute zero the particles have the least possible kinetic energy.','It is 0 K on the Kelvin scale.']},
+ {id:'kel',t:'Kelvin scale',eq:'T (K) = θ (°C) + 273',s:'Starts at absolute zero',spec:'5.17',p:['Same size steps as °C, but 0 K is absolute zero.','27 °C = 300 K; 0 °C = 273 K; to convert back, subtract 273.']},
+ {id:'ke5',t:'Temperature and molecular speed',s:'Kelvin temperature ∝ average kinetic energy',spec:'5.18, 5.19',p:['Heating a gas makes its molecules move faster on average.','Doubling the Kelvin temperature doubles the average kinetic energy of the molecules.'],x:[[4,'Kinetic energy = ½ × m × v² (4.14).']]},
+ {id:'pt',t:'Pressure and temperature',eq:'p₁ ÷ T₁ = p₂ ÷ T₂',s:'Fixed mass of gas at constant volume',u:[['p','pressure','Pa'],['T','temperature','K']],spec:'5.20, 5.21',p:['Temperatures must be in kelvin.','Hotter gas → faster molecules → more frequent, harder collisions with the walls → higher pressure.']},
+ {id:'pv',t:'Pressure and volume',eq:'p₁ × V₁ = p₂ × V₂',s:'Fixed mass of gas at constant temperature',u:[['p','pressure','Pa'],['V','volume','m³']],spec:'5.20, 5.22',p:['Halve the volume and the pressure doubles.','Smaller volume → molecules hit the walls more often → higher pressure.']}
+]}
+],
+L:[
+ ['rho','phrg','A denser liquid gives more pressure at the same depth'],
+ ['rho','rhoprac','Measure m and V, then divide'],
+ ['pfa','gasp','Collisions exert a force on every square metre of wall'],
+ ['pall','phrg','Pressure grows with depth and acts in all directions'],
+ ['part','heatsys','Energy speeds particles up or overcomes the forces between them'],
+ ['heatsys','ttgraph','Flat sections: energy changes the state, not the temperature'],
+ ['melt','ttgraph','Melting and boiling points are the flat parts'],
+ ['heatsys','shc','How much energy each kilogram needs per degree'],
+ ['shc','mct','c is the constant in ΔQ = mcΔT'],
+ ['mct','shcprac','Rearrange: c = ΔQ ÷ (m × ΔT)'],
+ ['abs0','kel','0 K = −273 °C'],
+ ['kel','pt','Always use kelvin in p ÷ T'],
+ ['ke5','pt','Faster molecules hit the walls harder and more often'],
+ ['gasp','pv','Smaller volume → more frequent collisions'],
+ ['ke5','abs0','At absolute zero particles have the least energy'],
+ ['part','gasp','Gas molecules move randomly at high speed']
+]},
+
+{n:6,key:'magnetism',sh:'Magnetism',title:'Magnetism and electromagnetism',
+b:[
+{t:'Magnets',c:0,k:[
+ {id:'mag',t:'Magnetic forces',s:'Like poles repel · unlike poles attract',spec:'6.2',p:['Magnets attract magnetic materials: iron, steel, nickel and cobalt.','Only repulsion proves that something is a magnet — attraction could just be a magnetic material.']},
+ {id:'hardsoft',t:'Hard and soft magnetic materials',s:'Hard keeps magnetism; soft loses it easily',spec:'6.3',p:['Magnetically hard (e.g. steel): hard to magnetise but keeps its magnetism — used for permanent magnets.','Magnetically soft (e.g. iron): easily magnetised and demagnetised — used in electromagnet and transformer cores.']},
+ {id:'induced',t:'Induced magnetism',s:'A magnetic material in a field becomes a magnet',spec:'6.5',p:['An induced magnet is always attracted to the magnet that induced it.','Soft materials lose most of their induced magnetism when taken out of the field.']},
+ {id:'fl',t:'Magnetic field lines',s:'Point from N to S; closer lines = stronger field',spec:'6.4',p:['A field line shows the direction of the force on a north pole placed there.','Lines never cross. The field is strongest where lines are closest, at the poles.']},
+ {id:'fieldprac',t:'Plotting field patterns',s:'Plotting compass or iron filings',pr:1,spec:'6.6',p:['Place a plotting compass near the magnet, mark where the needle points, move the compass to that mark and repeat; join the dots.','Do this for one bar magnet, and for two magnets attracting and repelling (look for the neutral point).']},
+ {id:'unif',t:'Uniform field',s:'Opposite poles of two magnets close together',spec:'6.7',p:['Between a north and a south pole facing each other, the field lines are parallel and equally spaced: the field is the same strength everywhere.']}
+]},
+{t:'Electromagnetism',c:2,k:[
+ {id:'wire',t:'Magnetic effect of a current',s:'A current produces a magnetic field',spec:'6.8',p:['Around a straight wire the field lines are concentric circles.','Reversing the current reverses the field direction.'],x:[[2,'Current is a flow of charge (2.14).']]},
+ {id:'pats',t:'Field patterns',s:'Straight wire, flat coil, solenoid',P:1,spec:'6.10',p:['Straight wire: concentric circles, closer together near the wire.','Flat circular coil: circles around each side, with the field straight through the centre.','Solenoid: like a bar magnet outside, with a strong, uniform field inside.']},
+ {id:'emag',t:'Electromagnets',s:'A coil of wire around a soft iron core',P:1,spec:'6.9',p:['Stronger with more current, more turns, or an iron core.','Can be switched on and off — used in cranes for scrap metal, relays and circuit breakers.'],x:[[2,'Circuit breakers use an electromagnet to cut the current (2.2).']]}
+]},
+{t:'Motor effect',c:4,k:[
+ {id:'force6',t:'Force on a current-carrying wire',s:'The wire’s field and the magnet’s field interact',spec:'6.12',p:['A wire carrying a current at an angle to a magnetic field feels a force.','There is no force if the wire is parallel to the field.'],x:[[1,'A force can change an object’s speed or direction (1.11).']]},
+ {id:'flhr',t:'Fleming’s left-hand rule',s:'F B I: thumb = Force, first finger = field (B), second finger = current (I)',spec:'6.13',p:['Hold the thumb and first two fingers of your left hand at right angles.','F (thumb) = force/motion; B (first finger) = field, N → S; I (second finger) = current, + → −.'],tip:'Use your LEFT hand for motors (the force on a current).'},
+ {id:'size6',t:'Size and direction of the force',s:'More current or a stronger field → bigger force',spec:'6.14',p:['Increase the force: increase the current or use a stronger magnetic field.','Reverse either the current or the field and the force reverses.']},
+ {id:'motor',t:'d.c. motor',s:'Forces on each side of a coil make it turn',spec:'6.12',p:['Current flows in opposite directions on the two sides of the coil, so the forces are in opposite directions — a turning effect.','A split-ring commutator reverses the current every half turn so the coil keeps spinning the same way.','Faster with more current, a stronger magnet or more turns on the coil.']},
+ {id:'lsp',t:'Loudspeaker',s:'Alternating current → vibrating cone → sound',spec:'6.12',p:['An a.c. signal in the coil sits in the field of a permanent magnet.','The force on the coil keeps reversing, so the coil and cone vibrate at the frequency of the signal, producing sound waves.'],x:[[3,'The cone makes longitudinal sound waves; frequency sets the pitch (3.23, 3.28).']]},
+ {id:'qmov',t:'Charged particles in a field',s:'Moving charges feel a force — unless moving parallel to the field',P:1,spec:'6.11',p:['A current is a flow of charges, so this is the same effect as the force on a wire.','No force acts if the particle moves parallel to the field lines.']}
+]},
+{t:'Electromagnetic induction',c:5,k:[
+ {id:'ind6',t:'Inducing a voltage',s:'Move a conductor through a field, or change the field through it',spec:'6.15',p:['A voltage is induced when a wire cuts field lines or the field through a coil changes. If the circuit is complete, a current flows.','Bigger voltage: move faster, use a stronger magnet, or more turns on the coil.','Reverse the movement (or the pole) and the voltage reverses. No movement, no voltage.']},
+ {id:'gen',t:'Generators',s:'Rotate a coil in a field, or a magnet in a coil',spec:'6.16',p:['Rotation keeps changing the field through the coil, inducing an alternating voltage.','Bigger voltage: rotate faster, stronger magnet, more turns, larger coil.'],x:[[4,'Power stations use turbines to turn generators (4.18).']]},
+ {id:'tf',t:'Transformers',s:'Two coils on a soft iron core — a.c. only',P:1,spec:'6.17',p:['Alternating current in the primary coil makes a changing magnetic field in the iron core.','The changing field passes through the secondary coil and induces an alternating voltage there.','Direct current makes no changing field, so a transformer does not work with d.c.']},
+ {id:'tfeq',t:'Turns ratio',eq:'Vp ÷ Vs = Np ÷ Ns',P:1,u:[['Vp','primary voltage','V'],['Vs','secondary voltage','V'],['Np','primary turns','—'],['Ns','secondary turns','—']],spec:'6.19',p:['Step-up: more turns on the secondary, so Vs > Vp.','Step-down: fewer turns on the secondary, so Vs < Vp.']},
+ {id:'tfp',t:'Power in a transformer',eq:'Vp × Ip = Vs × Is',P:1,u:[['V','voltage','V'],['I','current','A']],spec:'6.20',p:['For a 100% efficient transformer, input power = output power.','Stepping the voltage up steps the current down by the same factor.']},
+ {id:'grid',t:'Transmitting electricity',s:'Step up for the cables, step down for homes',P:1,spec:'6.18',p:['Step-up transformers at the power station raise the voltage (to hundreds of thousands of volts), so the current in the cables is small.','A smaller current means less heating in the cables, so less energy is wasted.','Step-down transformers lower the voltage to 230 V for safe use in homes.'],x:[[2,'Power P = I × V; mains is 230 V a.c. (2.4, 2.6).']]}
+]}
+],
+L:[
+ ['hardsoft','emag','Soft iron core: strong when on, loses magnetism when off'],
+ ['hardsoft','tf','Transformer cores are soft iron'],
+ ['induced','mag','Induced magnets are always attracted'],
+ ['fl','fieldprac','A plotting compass traces the field lines'],
+ ['fl','unif','Uniform field: parallel, equally spaced lines'],
+ ['wire','force6','Two fields interact to give a force'],
+ ['pats','emag','Solenoid field + iron core = electromagnet'],
+ ['pats','mag','A solenoid’s field looks like a bar magnet’s'],
+ ['qmov','force6','A current is moving charges — each feels a force'],
+ ['flhr','force6','Predicts the direction of the force'],
+ ['size6','motor','More current or a stronger field → faster motor'],
+ ['force6','motor','Forces on each side of the coil turn it'],
+ ['force6','lsp','The force on the coil moves the cone'],
+ ['ind6','gen','Rotation keeps the field changing → a.c.'],
+ ['ind6','tf','The changing field in the core induces the secondary voltage'],
+ ['tf','tfeq','The number of turns sets the voltage'],
+ ['tfeq','tfp','Step up the voltage → step down the current'],
+ ['tfp','grid','Low current → less heating in the cables'],
+ ['unif','force6','Motor-effect diagrams use a uniform field']
+]},
+
+{n:7,key:'radioactivity',sh:'Radioactivity',title:'Radioactivity and particles',
+b:[
+{t:'Atoms and isotopes',c:0,k:[
+ {id:'atom',t:'Structure of the atom',s:'Tiny positive nucleus of protons and neutrons; electrons around it',spec:'7.2',p:['Proton: relative mass 1, charge +1. Neutron: mass 1, charge 0. Electron: mass about 1/1836, charge −1.','Almost all the mass is in the nucleus. Atoms are neutral: number of electrons = number of protons.']},
+ {id:'notn',t:'Nuclear notation',s:'¹⁴₆C: mass number on top, atomic number below',spec:'7.2, 7.3',p:['Atomic (proton) number Z: number of protons.','Mass (nucleon) number A: number of protons + neutrons.','Number of neutrons = A − Z. Carbon-14 has 14 − 6 = 8 neutrons.']},
+ {id:'iso',t:'Isotopes',s:'Same number of protons, different number of neutrons',spec:'7.3',p:['Isotopes of an element have the same atomic number but different mass numbers, e.g. carbon-12 and carbon-14.','Some isotopes have unstable nuclei — they are radioactive.']}
+]},
+{t:'Ionising radiation',c:4,k:[
+ {id:'rand',t:'Radioactive decay',s:'Unstable nuclei emit radiation at random',spec:'7.4',p:['You cannot predict when a particular nucleus will decay.','Decay is not affected by temperature, pressure or chemical reactions.']},
+ {id:'alpha',t:'Alpha (α)',s:'Helium nucleus · strongly ionising · stopped by paper',spec:'7.5',p:['2 protons + 2 neutrons, charge +2.','Most strongly ionising, least penetrating: stopped by a sheet of paper, skin or a few cm of air.']},
+ {id:'beta',t:'Beta (β⁻)',s:'Fast electron from the nucleus · stopped by a few mm of aluminium',spec:'7.5',p:['A neutron in the nucleus turns into a proton and an electron; the electron is emitted.','Moderately ionising and moderately penetrating.']},
+ {id:'gamma7',t:'Gamma (γ)',s:'Electromagnetic wave · weakly ionising · reduced by thick lead',spec:'7.5',p:['No mass and no charge.','Least ionising, most penetrating: reduced by several cm of lead or metres of concrete.'],x:[[3,'Gamma rays are the highest-frequency part of the EM spectrum (3.11).']]},
+ {id:'penprac',t:'Investigating penetration',s:'GM tube, counter and absorbers',pr:1,spec:'7.6',p:['Measure the background count first and subtract it from every reading.','Place paper, then aluminium, then lead between the source and the GM tube and record the count rate.','Safety: handle sources with tongs, keep them at arm’s length, minimise time out of the lead box.']},
+ {id:'detect',t:'Detecting radiation',s:'Photographic film or a Geiger–Müller tube',spec:'7.9',p:['Photographic film darkens when exposed — used in film badges.','A Geiger–Müller tube connected to a counter records each ionising event.']}
+]},
+{t:'Nuclear equations',c:2,k:[
+ {id:'eqa',t:'Alpha decay',s:'Mass number − 4, atomic number − 2',spec:'7.7, 7.8',p:['²²⁶₈₈Ra → ²²²₈₆Rn + ⁴₂He','The nucleus becomes a different element, two places lower in the periodic table.']},
+ {id:'eqb',t:'Beta decay',s:'Mass number unchanged, atomic number + 1',spec:'7.7, 7.8',p:['¹⁴₆C → ¹⁴₇N + ⁰₋₁e','A neutron becomes a proton, so the element changes.']},
+ {id:'eqg',t:'Gamma emission',s:'No change to mass number or atomic number',spec:'7.7',p:['The nucleus just loses energy; gamma often follows alpha or beta decay.']},
+ {id:'eqn',t:'Neutron emission',s:'Mass number − 1, atomic number unchanged',spec:'7.7',p:['The nucleus becomes a lighter isotope of the same element.']},
+ {id:'bal',t:'Balancing equations',s:'Top numbers balance; bottom numbers balance',spec:'7.8',p:['Mass numbers on each side add up to the same total.','Atomic numbers (charges) on each side add up to the same total.'],tip:'Check both rows before you finish — it is a quick, reliable mark.'}
+]},
+{t:'Activity and half-life',c:3,k:[
+ {id:'act',t:'Activity',s:'Decays per second, in becquerels (Bq)',spec:'7.1, 7.11',p:['1 Bq = 1 decay per second.','The activity of a source decreases over time as fewer unstable nuclei remain.']},
+ {id:'hl',t:'Half-life',s:'Time for the activity (or number of nuclei) to halve',spec:'7.12',p:['The time taken for half the undecayed nuclei to decay, or for the activity to fall to half.','Different isotopes have very different half-lives: from fractions of a second to billions of years.']},
+ {id:'hlcalc',t:'Half-life calculations',s:'Halve, halve, halve — or read it from a graph',spec:'7.13',p:['Example: 800 Bq with a half-life of 2 h. After 6 h (3 half-lives): 800 → 400 → 200 → 100 Bq.','From a graph: read the time for the activity to fall to half its starting value; check with a second halving.'],tip:'Subtract background before using count-rate data.'},
+ {id:'bg',t:'Background radiation',s:'Always present — from Earth and from space',spec:'7.10',p:['Natural sources: radon gas from rocks, rocks and buildings, food and drink, cosmic rays from space.','Artificial sources: medical X-rays, nuclear industry, past weapons tests.']}
+]},
+{t:'Uses and dangers',c:6,k:[
+ {id:'uses7',t:'Uses in medicine',s:'Tracers, radiotherapy, sterilising equipment',spec:'7.14',p:['Tracers: a gamma emitter with a short half-life is injected; detectors outside the body follow it.','Radiotherapy: gamma rays aimed at a tumour kill cancer cells.','Sterilising: gamma rays kill bacteria on sealed medical equipment.']},
+ {id:'usesind',t:'Uses in industry',s:'Thickness control, leak detection, smoke alarms, dating',spec:'7.14',p:['Thickness of paper or foil: beta passes partly through, so the count rate shows the thickness.','Leak detection: a gamma tracer in a buried pipe.','Smoke detectors use alpha; carbon-14 dating; sterilising food.']},
+ {id:'contirr',t:'Contamination vs irradiation',s:'Irradiation stops when you move away; contamination stays',spec:'7.15',p:['Irradiation: exposed to radiation from an outside source. The object does not become radioactive.','Contamination: radioactive material gets onto or into something, so it keeps being irradiated.','Inside the body, alpha is the most dangerous; outside, it is stopped by skin.']},
+ {id:'dang7',t:'Dangers of ionising radiation',s:'Mutations, cell and tissue damage, cancer',spec:'7.16',p:['Ionising radiation can damage DNA, causing mutations that may lead to cancer.','High doses kill cells and damage tissue.']},
+ {id:'waste',t:'Radioactive waste',s:'Stays dangerous for a very long time',spec:'7.16',p:['Long half-lives mean some waste stays hazardous for thousands of years.','It must be stored securely — sealed containers, deep underground, away from groundwater — which is difficult and expensive.']}
+]},
+{t:'Fission',c:1,k:[
+ {id:'fis',t:'Nuclear fission',s:'A neutron splits a U-235 nucleus',spec:'7.17, 7.18, 7.19',p:['A U-235 nucleus absorbs a neutron, becomes unstable and splits.','Products: two radioactive daughter nuclei plus 2 or 3 neutrons.','Energy is released as kinetic energy of the fission products.'],x:[[4,'Nuclear power stations: nuclear store → thermal → kinetic → electrical (4.18).']]},
+ {id:'chain',t:'Chain reaction',s:'Released neutrons cause more fissions',spec:'7.20',p:['Each fission releases neutrons that can split more U-235 nuclei.','Uncontrolled, the rate grows rapidly — the principle of a nuclear bomb.']},
+ {id:'rods',t:'Control rods and moderator',s:'Rods absorb neutrons; the moderator slows them',spec:'7.21',p:['Control rods (e.g. boron) absorb neutrons; lowering them further slows the reaction.','The moderator (e.g. graphite or water) slows neutrons down so they are more likely to cause fission.']},
+ {id:'shield',t:'Shielding',s:'Thick steel and concrete around the reactor',spec:'7.22',p:['Absorbs the radiation and neutrons produced, protecting workers and the public.']}
+]},
+{t:'Fusion',c:5,k:[
+ {id:'fus',t:'Nuclear fusion',s:'Small nuclei join to make a larger nucleus',spec:'7.24',p:['For example, hydrogen nuclei fuse to form helium.','The product has slightly less mass than the nuclei that joined: the lost mass is released as energy.']},
+ {id:'fisfus',t:'Fission vs fusion',s:'Splitting heavy nuclei vs joining light nuclei',spec:'7.17, 7.23',p:['Fission: a large nucleus splits into two smaller ones.','Fusion: two small nuclei join into one larger one.','Both release energy.']},
+ {id:'stars',t:'Energy source of stars',s:'Fusion powers the Sun and other stars',spec:'7.25',p:['Fusion of hydrogen into helium in the core releases the Sun’s energy.'],x:[[8,'Fusion keeps a star on the main sequence until its hydrogen runs out (8.9, 8.10).']]},
+ {id:'cond7',t:'Why fusion is hard',s:'Protons repel — needs very high temperature and pressure',spec:'7.26',p:['Nuclei are positively charged, so they repel each other (electrostatic repulsion).','Only at very high temperatures do they move fast enough to get close enough to fuse, and very high pressure makes collisions frequent.','These conditions exist in stars but are very hard to achieve on Earth.'],x:[[2,'Like charges repel (2.25).']]}
+]}
+],
+L:[
+ ['notn','iso','Same Z, different A'],
+ ['notn','bal','Top row = mass numbers, bottom row = atomic numbers'],
+ ['iso','rand','Unstable isotopes decay'],
+ ['alpha','eqa','Losing a helium nucleus: A − 4, Z − 2'],
+ ['beta','eqb','Neutron → proton + electron: Z + 1'],
+ ['gamma7','eqg','Energy only — A and Z unchanged'],
+ ['alpha','contirr','Most dangerous inside the body — most ionising'],
+ ['penprac','detect','The GM tube counts what gets through'],
+ ['penprac','bg','Measure background first and subtract it'],
+ ['rand','hl','Each decay is random, but half-life is predictable'],
+ ['act','hl','Activity halves every half-life'],
+ ['hl','hlcalc','Count the half-lives'],
+ ['gamma7','uses7','Gamma passes out of the body to be detected'],
+ ['hl','uses7','Medical tracers need a short half-life'],
+ ['beta','usesind','Paper partly absorbs beta — measures thickness'],
+ ['hl','waste','Long half-life → dangerous for thousands of years'],
+ ['dang7','contirr','Contamination keeps causing damage'],
+ ['fis','chain','Each fission releases 2–3 neutrons'],
+ ['chain','rods','Rods absorb neutrons to keep the rate steady'],
+ ['gamma7','shield','Thick concrete absorbs gamma'],
+ ['fis','fisfus','Splitting …'],
+ ['fus','fisfus','… or joining'],
+ ['fus','stars','Hydrogen fuses to helium in stars'],
+ ['fus','cond7','Positive nuclei must overcome repulsion'],
+ ['eqn','chain','Free neutrons trigger further fissions']
+]},
+
+{n:8,key:'astrophysics',sh:'Astrophysics',title:'Astrophysics',
+b:[
+{t:'Motion in the universe',c:3,k:[
+ {id:'scale',t:'Structure of the universe',s:'Universe → billions of galaxies → billions of stars',spec:'8.2',p:['The universe contains billions of galaxies; each galaxy contains billions of stars.','Our Solar System is in the Milky Way galaxy.']},
+ {id:'g8',t:'Gravitational field strength',s:'g is different on other planets and the Moon',u:[['g','gravitational field strength','N/kg']],spec:'8.1, 8.3',p:['Earth: g = 10 N/kg. Moon: about 1.6 N/kg. Jupiter: about 25 N/kg.','g depends on the mass (and size) of the planet or moon.'],x:[[1,'Weight W = m × g (1.18).']]},
+ {id:'orb',t:'Gravity causes orbits',s:'Moons, planets, comets and satellites',spec:'8.4',p:['Gravitational force keeps moons orbiting planets, planets and comets orbiting the Sun, and artificial satellites orbiting Earth.','The force points towards the centre, so the direction of motion keeps changing — the body is always accelerating.'],x:[[1,'A resultant force changes direction of motion (1.11).']]},
+ {id:'orbt',t:'Types of orbit',s:'Planets and moons: nearly circular · comets: very elliptical',spec:'8.5',p:['Planets orbit the Sun and moons orbit planets in nearly circular orbits.','Comets have highly elliptical orbits: fastest when closest to the Sun, slowest when furthest away.']},
+ {id:'vorb',t:'Orbital speed',eq:'v = (2 × π × r) ÷ T',u:[['v','orbital speed','m/s'],['r','orbital radius','m'],['T','time period','s']],spec:'8.6',p:['Distance for one orbit = circumference 2πr; time = one period.','Earth: r = 1.5 × 10¹¹ m, T = 1 year ≈ 3.15 × 10⁷ s → v ≈ 30 000 m/s.'],tip:'Convert the period to seconds first: days × 24 × 3600.',x:[[1,'It is speed = distance ÷ time (1.4).']]}
+]},
+{t:'Stars',c:4,k:[
+ {id:'colour',t:'Colour and temperature',s:'Red stars are coolest; blue stars are hottest',spec:'8.7, 8.8',p:['Stars are classified by colour: red, orange, yellow, white, blue — in order of increasing surface temperature.','The Sun is a yellow star, about 5800 K at its surface.'],x:[[4,'Hotter objects emit more radiation (4.8).']]},
+ {id:'life1',t:'Life of a Sun-sized star',s:'Nebula → main sequence → red giant → white dwarf',spec:'8.9',p:['A nebula of dust and gas collapses under gravity to form a protostar; fusion begins.','Main sequence: stable for billions of years, as outward pressure from fusion balances gravity.','Hydrogen runs out: it swells into a red giant, then loses its outer layers, leaving a white dwarf.'],x:[[7,'Main-sequence stars release energy by fusing hydrogen into helium (7.24, 7.25).']]},
+ {id:'life2',t:'Life of a massive star',s:'… red supergiant → supernova → neutron star or black hole',spec:'8.10',p:['Spends less time on the main sequence than a Sun-sized star.','Swells into a red supergiant, then explodes as a supernova.','The core becomes a neutron star, or a black hole if the star was very massive.']},
+ {id:'absmag',t:'Absolute magnitude',s:'How bright a star would be at a standard distance',P:1,spec:'8.11',p:['Compares the true brightness of stars by imagining them all at the same distance (10 parsecs).','The lower (more negative) the number, the brighter the star.']},
+ {id:'hr',t:'Hertzsprung–Russell diagram',s:'Absolute magnitude against temperature',P:1,spec:'8.12',p:['y-axis: absolute magnitude — brighter towards the top.','x-axis: surface temperature — hotter on the left, cooler on the right.','Main sequence: diagonal band from top left to bottom right. Red giants and supergiants: top right. White dwarfs: bottom left.'],tip:'Remember the temperature axis runs backwards — hottest on the left.'}
+]},
+{t:'Cosmology',c:2,k:[
+ {id:'bb',t:'Big Bang theory',s:'The universe began from a tiny, hot, dense state',P:1,spec:'8.13',p:['Around 13.8 billion years ago the universe began from an extremely small, hot and dense region.','It has been expanding and cooling ever since.']},
+ {id:'dop8',t:'Doppler effect for light',s:'Source moving away → longer wavelength → red-shift',P:1,spec:'8.15',p:['A moving source changes the observed frequency and wavelength.','Moving away: wavelength increases, shifted towards the red end of the spectrum.'],x:[[3,'The Doppler effect applies to all waves, including sound (3.8).']]},
+ {id:'rs',t:'Red-shift equation',eq:'Δλ ÷ λ₀ = v ÷ c',P:1,u:[['Δλ','change in wavelength','m'],['λ₀','reference wavelength','m'],['v','velocity of the galaxy','m/s'],['c','speed of light, 3 × 10⁸','m/s']],spec:'8.16',p:['Δλ and λ₀ just need the same unit (e.g. both in nm).','Bigger red-shift → galaxy moving away faster.'],x:[[3,'Light is an EM wave travelling at 3 × 10⁸ m/s (3.10).']]},
+ {id:'rsd',t:'Red-shift and distance',s:'More distant galaxies show bigger red-shift',P:1,spec:'8.17',p:['Light from almost all galaxies is red-shifted.','The further away the galaxy, the greater its red-shift — so the faster it is moving away.']},
+ {id:'expand',t:'The expanding universe',s:'Evidence from galaxy red-shift',P:1,spec:'8.18',p:['Galaxies in every direction are moving away from us, and the most distant ones fastest.','So the universe is expanding — tracing it back suggests it began from a single point.']},
+ {id:'cmb',t:'Cosmic microwave background',s:'Microwave radiation from every direction',P:1,spec:'8.14',p:['CMB radiation is left over from the hot early universe.','Expansion has stretched (red-shifted) it to microwave wavelengths.','Only the Big Bang theory explains it, so it is key evidence.'],x:[[3,'Microwaves are part of the EM spectrum (3.11).']]}
+]}
+],
+L:[
+ ['g8','orb','Gravity provides the force for every orbit'],
+ ['orb','orbt','Shape of the orbit depends on the body'],
+ ['orbt','vorb','For a circular orbit use v = 2πr ÷ T'],
+ ['scale','rsd','Galaxies are what we measure the red-shift of'],
+ ['colour','hr','Temperature (colour) is the x-axis'],
+ ['absmag','hr','Absolute magnitude is the y-axis'],
+ ['life1','hr','A star moves across the diagram as it ages'],
+ ['life1','life2','Mass decides a star’s fate'],
+ ['g8','life1','Gravity collapses the nebula and balances fusion'],
+ ['dop8','rs','Red-shift measures the Doppler shift'],
+ ['rs','rsd','Bigger Δλ → faster recession'],
+ ['rsd','expand','Further = faster: the universe is expanding'],
+ ['expand','bb','Run expansion backwards → Big Bang'],
+ ['cmb','bb','Left-over radiation from the early universe'],
+ ['scale','expand','The whole universe of galaxies is expanding']
+]}
+];
+
+const root=document.getElementById('mm');
+const $=s=>root.querySelector(s);
+const stage=$('.stage'),world=$('.world'),svg=$('.wires'),layer=$('.nodes'),panel=$('.panel');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let T=null,P={},idx={},view={x:0,y:0,k:1},sel=null;
+const BX=150,LX=430,GAP=12,BGAP=42;
+
+$('.tabs').innerHTML=TOPICS.map(t=>`<button class="tab" data-k="${t.key}" aria-pressed="false"><span>${t.n}</span>${esc(t.sh)}</button>`).join('');
+
+function leaf(n,b){
+  const tg=(n.P?'<i class="tg tp">Physics only</i>':'')+(n.pr?'<i class="tg tq">Practical</i>':'');
+  return `<div class="nd lf${n.eq?' hq':''}${n.P?' hp':''}${n.pr?' hr':''}" tabindex="0" role="button" data-id="${n.id}" style="--c:${COL[b.c]}"><div class="t">${esc(n.t)}</div>${n.eq?`<div class="q">${esc(n.eq)}</div>`:''}${n.s?`<div class="s">${esc(n.s)}</div>`:''}${tg?`<div class="tgs">${tg}</div>`:''}</div>`;
+}
+
+function load(key){
+  T=TOPICS.find(t=>t.key===key)||TOPICS[0];
+  root.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===T.key));
+  idx={__c:{type:'c'}};
+  let h=`<div class="nd ctr${T.title.length>20?' long':''}" tabindex="0" role="button" data-id="__c"><b>Topic ${T.n}</b><span>${esc(T.title)}</span></div>`;
+  T.b.forEach((b,i)=>{b.id='b'+i;idx[b.id]={type:'b',b};
+    h+=`<div class="nd br" tabindex="0" role="button" data-id="${b.id}" style="--c:${COL[b.c]}">${esc(b.t)}</div>`;
+    b.k.forEach(n=>{idx[n.id]={type:'n',n,b};h+=leaf(n,b)});});
+  T.L.forEach((l,i)=>h+=`<div class="lbl" data-l="${i}">${esc(l[2])}</div>`);
+  layer.innerHTML=h;
+  sel=null;closePanel();world.classList.remove('focus');
+  layout();fit();
+}
+
+function layout(){
+  const E={};layer.querySelectorAll('.nd').forEach(e=>E[e.dataset.id]=e);
+  const sz=id=>({w:E[id].offsetWidth,h:E[id].offsetHeight});
+  const bl=T.b.map(b=>{const hs=b.k.map(n=>sz(n.id).h);const lh=hs.reduce((a,c)=>a+c,0)+GAP*(hs.length-1);return{b,hs,lh,H:Math.max(lh,sz(b.id).h)}});
+  const tot=bl.reduce((a,c)=>a+c.H,0);let acc=0;const R=[],Lf=[];
+  bl.forEach(o=>{(acc+o.H/2<=tot/2?R:Lf).push(o);acc+=o.H});
+  P={};
+  const place=(arr,sd)=>{const H=arr.reduce((a,c)=>a+c.H,0)+BGAP*Math.max(0,arr.length-1);let y=-H/2;
+    arr.forEach(o=>{let ly=y+(o.H-o.lh)/2;
+      o.b.k.forEach(n=>{const s=sz(n.id);P[n.id]={x:sd>0?LX:-LX-s.w,y:ly,w:s.w,h:s.h,sd};ly+=s.h+GAP});
+      const s=sz(o.b.id);P[o.b.id]={x:sd>0?BX:-BX-s.w,y:y+o.H/2-s.h/2,w:s.w,h:s.h,sd};y+=o.H+BGAP;});};
+  place(R,1);place(Lf.reverse(),-1);
+  const c=sz('__c');P.__c={x:-c.w/2,y:-c.h/2,w:c.w,h:c.h,sd:0};
+  for(const id in P){E[id].style.left=P[id].x+'px';E[id].style.top=P[id].y+'px'}
+  wires();
+}
+
+const cub=(x1,y1,x2,y2)=>{const m=(x1+x2)/2;return`M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}`};
+function xpath(a,b){
+  const y1=a.y+a.h/2,y2=b.y+b.h/2;let x1,x2,c1,c2;
+  if(a.sd===b.sd){const s=a.sd;x1=s>0?a.x+a.w:a.x;x2=s>0?b.x+b.w:b.x;const xo=s>0?Math.max(x1,x2):Math.min(x1,x2);c1=c2=xo+s*(50+Math.abs(y2-y1)*.28);return{d:`M${x1} ${y1}C${c1} ${y1} ${c2} ${y2} ${x2} ${y2}`,mx:.25*x1+.75*c1+s*8,my:(y1+y2)/2,tx:s>0?'0%':'-100%'}}
+  else{x1=a.sd>0?a.x:a.x+a.w;x2=b.sd>0?b.x:b.x+b.w;c1=x1*.3;c2=x2*.3}
+  return{d:`M${x1} ${y1}C${c1} ${y1} ${c2} ${y2} ${x2} ${y2}`,mx:.125*x1+.375*c1+.375*c2+.125*x2,my:(y1+y2)/2};
+}
+function wires(){
+  let s='';const c=P.__c;
+  T.b.forEach(b=>{const p=P[b.id],col=COL[b.c],sd=p.sd,by=p.y+p.h/2;
+    s+=`<path class="w0" d="${cub(sd>0?c.x+c.w-8:c.x+8,0,sd>0?p.x:p.x+p.w,by)}" stroke="${col}"></path>`;
+    const ox=sd>0?p.x+p.w:p.x;
+    b.k.forEach(n=>{const q=P[n.id];s+=`<path class="w1" d="${cub(ox,by,sd>0?q.x:q.x+q.w,q.y+q.h/2)}" stroke="${col}"></path>`});});
+  T.L.forEach((l,i)=>{const r=xpath(P[l[0]],P[l[1]]);s+=`<path class="xl" data-l="${i}" d="${r.d}"></path>`;
+    const lb=layer.querySelector(`.lbl[data-l="${i}"]`);lb.style.left=r.mx+'px';lb.style.top=r.my+'px';lb.style.setProperty('--tx',r.tx||'-50%')});
+  svg.innerHTML=s;
+}
+
+const apply=()=>world.style.transform=`translate(${view.x}px,${view.y}px) scale(${view.k})`;
+function fit(){
+  const r=stage.getBoundingClientRect();if(!r.width)return;
+  let a=1e9,b=1e9,c=-1e9,d=-1e9;
+  for(const id in P){const p=P[id];a=Math.min(a,p.x);b=Math.min(b,p.y);c=Math.max(c,p.x+p.w);d=Math.max(d,p.y+p.h)}
+  const pad=24,k=Math.min((r.width-pad*2)/(c-a),(r.height-pad*2-40)/(d-b),1.1);
+  view={k,x:r.width/2-k*(a+c)/2,y:r.height/2+20-k*(b+d)/2};apply();
+}
+function zoomAt(f,cx,cy){const k=Math.min(2.6,Math.max(.12,view.k*f)),q=k/view.k;view.x=cx-(cx-view.x)*q;view.y=cy-(cy-view.y)*q;view.k=k;apply()}
+function centreOn(id){
+  const p=P[id],r=stage.getBoundingClientRect(),wide=r.width>760,k=Math.max(view.k,.95);
+  const cx=wide&&panel.classList.contains('open')?(r.width-390)/2:r.width/2,cy=wide?r.height/2:r.height*.22;
+  view={k,x:cx-k*(p.x+p.w/2),y:cy-k*(p.y+p.h/2)};
+  world.classList.add('anim');apply();setTimeout(()=>world.classList.remove('anim'),480);
+}
+
+function links(id){return T.L.map((l,i)=>({l,i})).filter(o=>o.l[0]===id||o.l[1]===id)}
+function select(id){
+  sel=id;
+  layer.querySelectorAll('.on,.rel').forEach(e=>e.classList.remove('on','rel'));
+  svg.querySelectorAll('.xl.on').forEach(e=>e.classList.remove('on'));
+  if(!id||id==='__c'){world.classList.remove('focus');id?openPanel(id):closePanel();return}
+  const set=new Set(['__c']),it=idx[id];
+  if(it.type==='n'){set.add(it.b.id);links(id).forEach(({l,i})=>{set.add(l[0]);set.add(l[1]);
+    svg.querySelector(`.xl[data-l="${i}"]`).classList.add('on');layer.querySelector(`.lbl[data-l="${i}"]`).classList.add('on')})}
+  else it.b.k.forEach(n=>set.add(n.id));
+  set.forEach(s=>{const e=layer.querySelector(`[data-id="${s}"]`);e&&e.classList.add(s===id?'on':'rel')});
+  layer.querySelectorAll('.lbl:not(.on)').forEach(e=>e.classList.remove('on'));
+  world.classList.add('focus');openPanel(id);
+}
+
+const nm=id=>idx[id].n;
+const btn=(id,sub,cls='')=>{const it=idx[id];const n=it.n||it.b;const c=COL[(it.b||n).c];
+  return`<button class="cx ${cls}" data-go="${id}" style="--c:${c}"><b><span class="dt"></span>${esc(n.t)}</b>${sub?`<em>${esc(sub)}</em>`:''}</button>`};
+function beyond(x){return x.map(([t,s])=>{const ok=TOPICS.find(o=>o.n===t);
+  return ok?`<button class="cx" data-topic="${ok.key}" style="--c:var(--ink)"><b>Topic ${t} · ${esc(TN[t])}</b><em>${esc(s)}</em></button>`
+  :`<div class="bx"><b>Topic ${t} · ${esc(TN[t])}</b>${esc(s)}</div>`}).join('')}
+
+function openPanel(id){
+  const it=idx[id];let h='<button class="px" aria-label="Close panel">×</button>';
+  if(it.type==='c'){
+    const all=T.b.flatMap(b=>b.k);
+    h+=`<span class="crumb" style="--c:var(--ink)">Topic ${T.n} overview</span><h2>${esc(T.title)}</h2>
+    <p class="lede">${all.length} ideas in ${T.b.length} branches, joined by ${T.L.length} dashed links. Tap any box to see how it connects.</p>
+    <h3>Equations</h3>${all.filter(n=>n.eq).map(n=>btn(n.id,n.eq)).join('')}
+    <h3>Practicals</h3>${all.filter(n=>n.pr).map(n=>btn(n.id,'Spec '+n.spec)).join('')||'<p class="lede">None in this topic.</p>'}
+    <h3>Branches</h3>${T.b.map(b=>btn(b.id,b.k.length+' ideas')).join('')}`;
+  }else if(it.type==='b'){
+    const b=it.b;h+=`<span class="crumb" style="--c:${COL[b.c]}">Topic ${T.n} · ${esc(T.title)}</span><h2>${esc(b.t)}</h2>
+    <h3>In this branch</h3>${b.k.map(n=>btn(n.id,n.eq||n.s)).join('')}`;
+  }else{
+    const n=it.n,b=it.b;
+    h+=`<span class="crumb" style="--c:${COL[b.c]}">${esc(b.t)}</span><h2>${esc(n.t)}</h2>
+    <div class="meta">Spec ${esc(n.spec)}${n.P?'<i class="tg tp">Physics only</i>':''}${n.pr?'<i class="tg tq">Practical</i>':''}</div>`;
+    if(n.eq)h+=`<div class="eqb" style="--c:${COL[b.c]}">${esc(n.eq)}</div>`;
+    if(n.u)h+=`<table class="ut">${n.u.map(u=>`<tr><td>${esc(u[0])}</td><td>${esc(u[1])}</td><td>${esc(u[2])}</td></tr>`).join('')}</table>`;
+    if(n.s&&!n.eq)h+=`<p class="lede">${esc(n.s)}</p>`;
+    h+=`<ul>${n.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+    if(n.tip)h+=`<div class="tip"><b>Exam tip</b>${esc(n.tip)}</div>`;
+    const ls=links(n.id);
+    if(ls.length)h+=`<h3>Connects to</h3>${ls.map(({l})=>btn(l[0]===n.id?l[1]:l[0],l[2],'lnk')).join('')}`;
+    if(n.x)h+=`<h3>Beyond this topic</h3>${beyond(n.x)}`;
+    h+=`<h3>Same branch</h3>${b.k.filter(o=>o!==n).map(o=>btn(o.id,'')).join('')}`;
+  }
+  panel.innerHTML=h;panel.scrollTop=0;panel.classList.add('open');
+}
+function closePanel(){panel.classList.remove('open')}
+
+panel.addEventListener('click',e=>{
+  if(e.target.closest('.px')){select(null);return}
+  const g=e.target.closest('[data-go]');if(g){select(g.dataset.go);centreOn(g.dataset.go);return}
+  const t=e.target.closest('[data-topic]');if(t)go(t.dataset.topic);
+});
+
+function tap(t){
+  const nd=t&&t.closest&&t.closest('.nd');
+  if(!nd){select(null);return}
+  const id=nd.dataset.id;
+  if(world.classList.contains('quiz')&&nd.classList.contains('lf')&&!nd.classList.contains('rev')){nd.classList.add('rev');return}
+  const nx=sel===id&&id!=='__c'?null:id;select(nx);
+  if(nx&&nx!=='__c'&&view.k<.7)centreOn(nx);
+}
+
+const pts=new Map();let drag=null,pinch=null;
+stage.addEventListener('pointerdown',e=>{
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size===1)drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y,moved:false,t:e.target,id:e.pointerId};
+  if(pts.size===2){const[a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1};if(drag)drag.moved=true}
+});
+stage.addEventListener('pointermove',e=>{
+  if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  const r=stage.getBoundingClientRect();
+  if(pinch&&pts.size===2){const[a,b]=[...pts.values()];const d=Math.hypot(a.x-b.x,a.y-b.y)||1;zoomAt(d/pinch.d,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top);pinch.d=d;return}
+  if(drag&&e.pointerId===drag.id){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(!drag.moved&&Math.hypot(dx,dy)>5){drag.moved=true;stage.classList.add('grab');try{stage.setPointerCapture(e.pointerId)}catch(_){}}
+    if(drag.moved){view.x=drag.vx+dx;view.y=drag.vy+dy;apply()}}
+});
+function up(e){
+  pts.delete(e.pointerId);if(pts.size<2)pinch=null;
+  if(drag&&e.pointerId===drag.id){if(!drag.moved&&e.type==='pointerup')tap(drag.t);drag=null;stage.classList.remove('grab')}
+  if(pts.size===1&&!drag){const[[id,p]]=[...pts.entries()];drag={x:p.x,y:p.y,vx:view.x,vy:view.y,moved:true,id}}
+}
+stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+stage.addEventListener('wheel',e=>{e.preventDefault();const r=stage.getBoundingClientRect();
+  zoomAt(Math.exp(-(e.ctrlKey?e.deltaY*3:e.deltaY)*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+layer.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.nd')){e.preventDefault();tap(e.target);const id=e.target.dataset.id;if(P[id])centreOn(id)}});
+root.addEventListener('keydown',e=>{if(e.key==='Escape')select(null)});
+
+const mid=()=>{const r=stage.getBoundingClientRect();return[r.width/2,r.height/2]};
+$('#mm-in').onclick=()=>zoomAt(1.3,...mid());
+$('#mm-out').onclick=()=>zoomAt(1/1.3,...mid());
+$('#mm-fit').onclick=()=>{world.classList.add('anim');fit();setTimeout(()=>world.classList.remove('anim'),480)};
+$('#mm-links').onclick=e=>{const on=world.classList.toggle('all');e.currentTarget.setAttribute('aria-pressed',on)};
+$('#mm-quiz').onclick=e=>{const on=world.classList.toggle('quiz');e.currentTarget.setAttribute('aria-pressed',on);layer.querySelectorAll('.rev').forEach(n=>n.classList.remove('rev'));if(on)select(null)};
+root.querySelectorAll('.chip[data-f]').forEach(c=>c.onclick=()=>{
+  const f=c.dataset.f,on=world.dataset.f!==f;
+  root.querySelectorAll('.chip[data-f]').forEach(o=>o.setAttribute('aria-pressed',on&&o===c));
+  if(on){world.dataset.f=f;select(null)}else delete world.dataset.f;
+});
+$('.tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)go(b.dataset.k)});
+
+function go(k){if(T&&T.key===k)return;load(k);try{history.replaceState(null,'','#'+k)}catch(_){try{location.hash=k}catch(__){}}}
+window.addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(TOPICS.some(t=>t.key===k)&&(!T||T.key!==k))load(k)});
+
+const start=(location.hash||'').slice(1);
+load(TOPICS.some(t=>t.key===start)?start:'forces');
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{layout();fit()});
+let rw=0;const ro=new ResizeObserver(()=>{const w=stage.clientWidth;if(!rw){rw=w;return}if(Math.abs(w-rw)>40){rw=w;fit()}});ro.observe(stage);
+}
+</script>
+</body>
+</html>
